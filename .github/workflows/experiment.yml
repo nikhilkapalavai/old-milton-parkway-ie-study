@@ -12,6 +12,7 @@ permissions:
 
 env:
   SHARDS: 10
+  # cycles: 560 runs, validate: 20, main: 120, sweep: 160
 
 jobs:
   cycles:

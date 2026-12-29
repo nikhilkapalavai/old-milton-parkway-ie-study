@@ -22,10 +22,11 @@ from old_milton.timing import best_splits, gdot_plan
 
 DESIGNS = ("four_lane", "six_lane")
 PERIODS = ("AM", "PM")
-CYCLES = {"AM": (140, 160, 180), "PM": (140, 160, 180)}
+CYCLES = (100, 120, 140, 160, 180, 200, 220)
 SEEDS = tuple(range(1, 11))
 SWEEP_SEEDS = tuple(range(1, 6))
-SWEEP = (0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4)
+SWEEP = (0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5)
+TUNING_SEEDS = (101, 102)  # never reused for evaluation
 
 
 def plans_for(design: str, volumes: Volumes, cycle: float, source: str = "search", period: str = "AM"):
@@ -46,16 +47,17 @@ def jobs(stage: str) -> list[dict]:
                 for condition in ("2020", "2027_no_build"):
                     out.append(dict(design="four_lane", condition=condition, period=period, seed=seed,
                                     scale=1.0, cycle=0, source="gdot"))
-    elif stage == "cycles":  # choose the best cycle length for each design and condition
+    elif stage == "cycles":  # choose the best cycle length for each design, condition and demand level
         for design in DESIGNS:
             for condition in ("2027_no_build", "2047_no_build", "2027_build", "2047_build"):
                 if design == "four_lane" and condition.endswith("_build") and "no_build" not in condition:
                     continue
                 for period in PERIODS:
-                    for cycle in CYCLES[period]:
-                        for seed in (101, 102):  # tuning seeds, not reused below
-                            out.append(dict(design=design, condition=condition, period=period, seed=seed,
-                                            scale=1.0, cycle=cycle, source="search"))
+                    for scale in SWEEP if condition == "2027_no_build" else (1.0,):
+                        for cycle in CYCLES:
+                            for seed in TUNING_SEEDS:
+                                out.append(dict(design=design, condition=condition, period=period, seed=seed,
+                                                scale=scale, cycle=cycle, source="search"))
     elif stage == "main":  # 4 lanes and 6 lanes on equal demand, then 6 lanes with GDOT's build demand
         for design, condition in (("four_lane", "2027_no_build"), ("six_lane", "2027_no_build"),
                                   ("six_lane", "2027_build"), ("four_lane", "2047_no_build"),
@@ -77,14 +79,15 @@ def jobs(stage: str) -> list[dict]:
 
 
 def best_cycles(folder: Path) -> dict:
-    """Cycle with the lowest mean delay on the tuning seeds, per design, condition and period."""
+    """Cycle with the lowest mean delay on the tuning seeds, per design, condition, period and demand."""
     path = folder / "cycles.csv"
     if not path.exists():
         return {}
     df = pd.read_csv(path)
-    mean = df.groupby(["design", "condition", "period", "cycle"]).delay_hours.mean().reset_index()
-    best = mean.loc[mean.groupby(["design", "condition", "period"]).delay_hours.idxmin()]
-    return {(r.design, r.condition, r.period): float(r.cycle) for r in best.itertuples()}
+    case = ["design", "condition", "period", "scale"]
+    mean = df.groupby([*case, "cycle"]).delay_hours.mean().reset_index()
+    best = mean.loc[mean.groupby(case).delay_hours.idxmin()]
+    return {(r.design, r.condition, r.period, round(r.scale, 2)): float(r.cycle) for r in best.itertuples()}
 
 
 PLAN_KEYS = ("design", "condition", "period", "scale", "cycle", "source")
@@ -119,8 +122,8 @@ def run_stage(stage: str, folder: Path, shard: int = 0, shards: int = 1, workers
     chosen = best_cycles(folder)
     todo = []
     for job in jobs(stage)[shard::shards]:
-        if job["cycle"] == 0:
-            job["cycle"] = chosen.get((job["design"], job["condition"], job["period"]), 160.0)
+        if job["cycle"] == 0 and job["source"] == "search":
+            job["cycle"] = chosen[job["design"], job["condition"], job["period"], round(job["scale"], 2)]
         todo.append({**job, "net_root": str(net_root)})
     rows, movements = [], []
     with ProcessPoolExecutor(workers or os.cpu_count()) as pool:

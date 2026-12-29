@@ -19,6 +19,7 @@ def main() -> None:
     p = sub.add_parser("merge", help="combine the shards of a stage")
     p.add_argument("stage")
     p.add_argument("--out", type=Path, default=Path("results/simulation"))
+    sub.add_parser("report", help="summarize the simulations and redraw the figures")
     p = sub.add_parser("playback", help="record vehicle trajectories for the website")
     p.add_argument("design", choices=["four_lane", "six_lane"])
     p.add_argument("period", choices=["AM", "PM"])
@@ -45,12 +46,19 @@ def main() -> None:
         from old_milton.experiment import merge
 
         merge(args.stage, args.out)
+    elif args.command == "report":
+        from old_milton.analysis import summarize
+        from old_milton.figures import draw_all
+
+        summary = summarize()
+        draw_all(summary)
+        print(f"{summary['simulations']} simulations, {summary['vehicles_simulated']:,} vehicles summarized")
     elif args.command == "playback":
         from old_milton.experiment import best_cycles, tune
         from old_milton.playback import record
 
         key = (args.design, "2027_no_build", args.period)
-        plans = tune((*key, 1.0, best_cycles(args.results).get(key, 160.0), "search"))
+        plans = tune((*key, 1.0, best_cycles(args.results)[(*key, 1.0)], "search"))
         meta = record(*key, plans, 1, args.results / "net", args.out)
         print(f"{key}: {len(meta['counts'])} frames, up to {max(meta['counts'])} vehicles")
 
