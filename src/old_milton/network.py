@@ -1,10 +1,12 @@
-"""Build the SUMO network for the four-lane and six-lane designs.
+"""Build the SUMO network for the four-lane, six-lane and spot-widening designs.
 
 Signal spacing comes from OpenStreetMap; lanes come from the lane diagrams in GDOT's Synchro reports.
 The road is drawn straight because curvature does not affect queueing. Two details matter:
 
 * The "six-lane" build keeps two through lanes at Kimball Bridge Rd (both directions) and at State
   Bridge Way (westbound).
+* Spot widening adds a third through lane only at North Point Pkwy: about 450 m of the westbound
+  approach and 300 m eastbound past the signal. Everything else stays four lanes.
 * The slip road from State Bridge Way adds a third westbound lane before Parkview Ln in both designs.
 """
 
@@ -27,6 +29,8 @@ ENTRY = 700.0
 SIDE_LENGTH = 400.0
 RAMP_BEFORE_PARKVIEW = 193.0  # distance from Parkview Ln to the State Bridge Way slip road, m
 LANE_DROP = 83.0  # where the third westbound lane ends past Parkview Ln in the four-lane design, m
+SPOT_EB = 300.0  # length of the third eastbound lane past North Point Pkwy with spot widening, m
+SPOT_WB = 250.0  # third westbound lane upstream of the North Point turn bays with spot widening, m
 NETCONVERT_OPTIONS = ["--no-turnarounds", "--junctions.join", "false", "--tls.default-type", "static",
                       "--no-warnings", "--offset.disable-normalization",
                       # SUMO's default cornering limit cuts left-turn saturation flow to 1,340 veh/h/lane.
@@ -56,6 +60,22 @@ def through_lanes(signal_index: int, approach: str, design: str) -> int:
 
 
 @dataclass(frozen=True)
+class Variant:
+    """Assumptions that the sensitivity runs change."""
+
+    name: str = "base"
+    lane_drop: float = LANE_DROP
+    bay_scale: float = 1.0
+    tau: float | None = None  # following headway; None keeps the calibrated value
+
+    def bay(self, approach: str, j: int) -> float:
+        return BAY[approach][j] * self.bay_scale
+
+
+BASE = Variant()
+
+
+@dataclass(frozen=True)
 class Path_:
     """Edges driven between leaving one signal and reaching the next stop line."""
 
@@ -65,6 +85,9 @@ class Path_:
 
 def eastbound(j: int, design: str) -> Path_:
     """Edges into signal j from the west."""
+    if j == 1:
+        return Path_(("eb1a", "eb1", "ebp1"), (2 if design == "four_lane" else 3, 3 if design == "six_lane" else 2,
+                                               sum_lanes(j, "EB", design)))
     mid = 3 if j == 0 else through_lanes(j - 1, "EB", design)
     return Path_((f"eb{j}", f"ebp{j}"), (mid, sum_lanes(j, "EB", design)))
 
@@ -72,10 +95,13 @@ def eastbound(j: int, design: str) -> Path_:
 def westbound(j: int, design: str) -> Path_:
     """Edges into signal j from the east."""
     bay = sum_lanes(j, "WB", design)
+    if j == 0:
+        return Path_(("wb0a", "wb0", "wbp0"),
+                     (3 if design == "six_lane" else 2, 2 if design == "four_lane" else 3, bay))
     if j == PARKVIEW:
         return Path_((f"wb{j}a", f"wb{j}", f"wbp{j}"), (2, 3, bay))
     if j == PARKVIEW - 1:
-        return Path_((f"wb{j}a", f"wb{j}", f"wbp{j}"), (3, 2 if design == "four_lane" else 3, bay))
+        return Path_((f"wb{j}a", f"wb{j}", f"wbp{j}"), (3, 3 if design == "six_lane" else 2, bay))
     mid = 2 if j == N - 1 else through_lanes(j + 1, "WB", design)
     return Path_((f"wb{j}", f"wbp{j}"), (mid, bay))
 
@@ -113,7 +139,7 @@ def lane_movements(signal: str, approach: str, design: str) -> list[str]:
     return lanes + ["L"] * c["left"]
 
 
-def write_plain(design: str, folder: Path) -> list[dict]:
+def write_plain(design: str, folder: Path, variant: Variant = BASE) -> list[dict]:
     """Write nodes, edges and connections. Returns the signalized connections with their movements."""
     x = positions()
     nodes = [("W", x[0] - ENTRY, 0, "priority"), ("E", x[-1] + ENTRY, 0, "priority")]
@@ -135,28 +161,33 @@ def write_plain(design: str, folder: Path) -> list[dict]:
                 edge(f"{leg}_out{j}", f"J{j}", f"{leg}{j}", 2, SIDE_SPEED)
         # eastbound link into j
         path = eastbound(j, design)
-        nodes.append((f"EB{j}", x[j] - BAY["EB"][j], -8, "priority"))
-        edge(path.edges[0], "W" if j == 0 else f"J{j-1}", f"EB{j}", path.lanes[0])
-        edge(path.edges[1], f"EB{j}", f"J{j}", path.lanes[1])
+        nodes.append((f"EB{j}", x[j] - variant.bay("EB", j), -8, "priority"))
+        start = "W" if j == 0 else f"J{j-1}"
+        if len(path.edges) == 3:
+            nodes.append((f"EBX{j}", x[j - 1] + SPOT_EB, -8, "priority"))
+            edge(path.edges[0], start, f"EBX{j}", path.lanes[0])
+            lane_change(path, link)
+            start = f"EBX{j}"
+        edge(path.edges[-2], start, f"EB{j}", path.lanes[-2])
+        edge(path.edges[-1], f"EB{j}", f"J{j}", path.lanes[-1])
         # westbound link into j
         path = westbound(j, design)
-        nodes.append((f"WB{j}", x[j] + BAY["WB"][j], 8, "priority"))
+        nodes.append((f"WB{j}", x[j] + variant.bay("WB", j), 8, "priority"))
         start = "E" if j == N - 1 else f"J{j+1}"
         if len(path.edges) == 3:
-            at = x[j] + RAMP_BEFORE_PARKVIEW if j == PARKVIEW else x[j + 1] - LANE_DROP
+            at = {0: x[0] + variant.bay("WB", 0) + SPOT_WB, PARKVIEW: x[PARKVIEW] + RAMP_BEFORE_PARKVIEW,
+                  PARKVIEW - 1: x[PARKVIEW] - variant.lane_drop}[j]
             nodes.append((f"WBX{j}", at, 8, "priority"))
             edge(path.edges[0], start, f"WBX{j}", path.lanes[0])
             start = f"WBX{j}"
-            a, b = path.lanes[0], path.lanes[1]
             if j == PARKVIEW:
                 nodes.append(("ramp", at + 120, 260, "priority"))
                 edge("ramp", "ramp", f"WBX{j}", 1, SIDE_SPEED)
                 link("ramp", path.edges[1], 0, 0)
-                for i in range(a):
+                for i in range(path.lanes[0]):
                     link(path.edges[0], path.edges[1], i, i + 1)
             else:
-                for i in range(a):
-                    link(path.edges[0], path.edges[1], i, max(0, i - (a - b)))
+                lane_change(path, link)
         edge(path.edges[-2], start, f"WB{j}", path.lanes[-2])
         edge(path.edges[-1], f"WB{j}", f"J{j}", path.lanes[-1])
         for approach, p in (("EB", eastbound(j, design)), ("WB", westbound(j, design))):
@@ -203,6 +234,15 @@ def write_plain(design: str, folder: Path) -> list[dict]:
     return signalized
 
 
+def lane_change(path: Path_, link) -> None:
+    """Join the first two edges of a link. Lanes end on the right and open on the left (median) side."""
+    a, b = path.lanes[0], path.lanes[1]
+    for i in range(a):
+        link(path.edges[0], path.edges[1], i, max(0, i - max(0, a - b)))
+    for extra in range(a, b):
+        link(path.edges[0], path.edges[1], a - 1, extra)
+
+
 def bay_links(path: Path_, bay: list[str], link) -> None:
     """Connect the link lanes to the wider turn-bay section in front of the stop line."""
     source, target = path.edges[-2], path.edges[-1]
@@ -222,11 +262,12 @@ def bay_links(path: Path_, bay: list[str], link) -> None:
 
 
 @cache
-def build(design: str, folder: Path) -> tuple[Path, tuple[dict, ...]]:
+def build(design: str, folder: Path, variant: Variant = BASE) -> tuple[Path, tuple[dict, ...]]:
     """Run netconvert and look up the signal index SUMO gave each connection."""
     import sumolib
 
-    signalized = write_plain(design, folder)
+    folder = folder / f"process-{os.getpid()}"  # parallel workers must not rewrite each other's files
+    signalized = write_plain(design, folder, variant)
     net = folder / "net.net.xml"
     subprocess.run([sumo_binary("netconvert"), "-n", folder / "net.nod.xml", "-e", folder / "net.edg.xml",
                     "-x", folder / "net.con.xml", "-o", net, *NETCONVERT_OPTIONS],

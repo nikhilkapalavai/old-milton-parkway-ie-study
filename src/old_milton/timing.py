@@ -81,6 +81,9 @@ def gdot_plan(condition: str, period: str, signal: str) -> SignalPlan:
 
 @cache
 def lane_counts(signal: str, design: str) -> dict[str, dict[str, int]]:
+    """Lanes by approach. Spot widening uses the six-lane layout at North Point and four lanes elsewhere."""
+    if design == "spot_widening":
+        design = "six_lane" if signal == "north_point" else "four_lane"
     df = data.lane_config()
     df = df[(df.signal == signal) & df.design.isin([design, "both"])].set_index("approach")
     return {a: {k: int(v) for k, v in df.loc[a, ["left", "shared_left_through", "through", "right"]].items()}

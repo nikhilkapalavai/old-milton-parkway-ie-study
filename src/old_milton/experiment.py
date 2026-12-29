@@ -17,15 +17,25 @@ import pandas as pd
 from old_milton import data
 from old_milton.coordination import optimize_offsets
 from old_milton.demand import Volumes
+from old_milton.network import BASE, Variant
 from old_milton.simulate import simulate
 from old_milton.timing import best_splits, gdot_plan
 
-DESIGNS = ("four_lane", "six_lane")
+DESIGNS = ("four_lane", "spot_widening", "six_lane")
 PERIODS = ("AM", "PM")
 CYCLES = (100, 120, 140, 160, 180, 200, 220)
 SEEDS = tuple(range(1, 11))
 SWEEP_SEEDS = tuple(range(1, 6))
 SWEEP = (0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5)
+VARIANTS = {v.name: v for v in (
+    BASE,
+    Variant("longer_merge", lane_drop=250.0),
+    Variant("bays_plus_30", bay_scale=1.3),
+    Variant("bays_minus_30", bay_scale=0.7),
+    Variant("slower_discharge", tau=1.5),  # about 4% less saturation flow
+    Variant("faster_discharge", tau=1.3),  # about 4% more
+)}
+SENSITIVITY_CASES = (("2027_no_build", "AM"), ("2027_no_build", "PM"), ("2047_no_build", "AM"))
 TUNING_SEEDS = (101, 102)  # never reused for evaluation
 
 
@@ -50,7 +60,7 @@ def jobs(stage: str) -> list[dict]:
     elif stage == "cycles":  # choose the best cycle length for each design, condition and demand level
         for design in DESIGNS:
             for condition in ("2027_no_build", "2047_no_build", "2027_build", "2047_build"):
-                if design == "four_lane" and condition.endswith("_build") and "no_build" not in condition:
+                if design != "six_lane" and condition.endswith("_build") and "no_build" not in condition:
                     continue
                 for period in PERIODS:
                     for scale in SWEEP if condition == "2027_no_build" else (1.0,):
@@ -59,7 +69,8 @@ def jobs(stage: str) -> list[dict]:
                                 out.append(dict(design=design, condition=condition, period=period, seed=seed,
                                                 scale=scale, cycle=cycle, source="search"))
     elif stage == "main":  # 4 lanes and 6 lanes on equal demand, then 6 lanes with GDOT's build demand
-        for design, condition in (("four_lane", "2027_no_build"), ("six_lane", "2027_no_build"),
+        for design, condition in (("four_lane", "2027_no_build"), ("spot_widening", "2027_no_build"),
+                                  ("spot_widening", "2047_no_build"), ("six_lane", "2027_no_build"),
                                   ("six_lane", "2027_build"), ("four_lane", "2047_no_build"),
                                   ("six_lane", "2047_no_build"), ("six_lane", "2047_build")):
             for period in PERIODS:
@@ -73,6 +84,14 @@ def jobs(stage: str) -> list[dict]:
                     for seed in SWEEP_SEEDS:
                         out.append(dict(design=design, condition="2027_no_build", period=period, seed=seed,
                                         scale=scale, cycle=0, source="search"))
+    elif stage == "sensitivity":  # does the ranking survive different geometry and driver assumptions?
+        for name in VARIANTS:
+            if name != "base":
+                for design in DESIGNS:
+                    for condition, period in SENSITIVITY_CASES:
+                        for seed in SEEDS[:5]:
+                            out.append(dict(design=design, condition=condition, period=period, seed=seed,
+                                            scale=1.0, cycle=0, source="search", variant=name))
     else:
         raise ValueError(stage)
     return out
@@ -101,7 +120,8 @@ def tune(key: tuple) -> dict:
 def run(job: dict) -> tuple[dict, pd.DataFrame]:
     started = time.time()
     volumes, plans = Volumes.from_diagrams(job["condition"], job["period"], job["scale"]), job["plans"]
-    result = simulate(job["design"], volumes, plans, job["seed"], Path(job["net_root"]))
+    result = simulate(job["design"], volumes, plans, job["seed"], Path(job["net_root"]),
+                      VARIANTS[job.get("variant", "base")])
     movements = result.pop("movements").reset_index()
     keys = {k: v for k, v in job.items() if k not in ("net_root", "plans")}
     row = {**keys, **result, "offsets": json.dumps([plans[s].offset for s in data.SIGNALS]),
@@ -117,8 +137,9 @@ def run_stage(stage: str, folder: Path, shard: int = 0, shards: int = 1, workers
 
     folder.mkdir(parents=True, exist_ok=True)
     net_root = folder / "net"
-    for design in DESIGNS:
-        build(design, net_root / design)
+    for variant in {job.get("variant", "base") for job in jobs(stage)}:
+        for design in DESIGNS:  # forked workers inherit these cached networks
+            build(design, net_root / f"{design}-{variant}", VARIANTS[variant])
     chosen = best_cycles(folder)
     todo = []
     for job in jobs(stage)[shard::shards]:

@@ -17,7 +17,7 @@ START, SECONDS, STEP = 2040, 320, 2  # two AM cycles inside the peak quarter hou
 
 def record(design: str, condition: str, period: str, plans: dict, seed: int, net_root: Path, out: Path) -> dict:
     """Write positions as little-endian int16 triples (vehicle slot, x, y in half meters) per frame."""
-    net, connections = build(design, Path(net_root) / design)
+    net, connections = build(design, Path(net_root) / f"{design}-base")
     trips = generate(Volumes.from_diagrams(condition, period), seed)
     folder = Path(tempfile.mkdtemp(prefix="omp_play_"))
     signals = write_signals(plans, connections, folder / "signals.add.xml")

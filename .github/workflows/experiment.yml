@@ -12,7 +12,6 @@ permissions:
 
 env:
   SHARDS: 10
-  # cycles: 560 runs, validate: 20, main: 120, sweep: 160
 
 jobs:
   cycles:
@@ -36,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        stage: [validate, main, sweep]
+        stage: [validate, main, sweep, sensitivity]
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
@@ -67,7 +66,7 @@ jobs:
         with: { pattern: "cycles-*", path: out, merge-multiple: true }
       - run: old-milton merge cycles --out out
       - run: |
-          for design in four_lane six_lane; do for period in AM PM; do
+          for design in four_lane spot_widening six_lane; do for period in AM PM; do
             old-milton playback $design $period --results out --out playback &
           done; done; wait; ls -la playback
       - uses: actions/upload-artifact@v4
@@ -84,6 +83,6 @@ jobs:
       - run: pip install -e .
       - uses: actions/download-artifact@v4
         with: { path: out, merge-multiple: true, pattern: "*-[0-9]" }
-      - run: for s in cycles validate main sweep; do old-milton merge $s --out out; done && rm -f out/*-[0-9].csv
+      - run: for s in cycles validate main sweep sensitivity; do old-milton merge $s --out out; done && rm -f out/*-[0-9].csv
       - uses: actions/upload-artifact@v4
         with: { name: simulation-results, path: out }

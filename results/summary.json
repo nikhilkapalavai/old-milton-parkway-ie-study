@@ -1,0 +1,2450 @@
+{
+ "simulations": 860,
+ "vehicles_simulated": 7310409,
+ "main": [
+  {
+   "year": 2027,
+   "period": "AM",
+   "four_lane": {
+    "delay_per_vehicle": {
+     "mean": 107.93,
+     "low": 104.86,
+     "high": 111.0
+    },
+    "delay_hours": {
+     "mean": 235.69,
+     "low": 227.78,
+     "high": 243.61
+    },
+    "main": 95.9,
+    "side": 124.6,
+    "eb_minutes": 5.45,
+    "wb_minutes": 5.15,
+    "cycle": 180.0,
+    "teleports": 3,
+    "unfinished": 0
+   },
+   "six_lane_same_demand": {
+    "delay_per_vehicle": {
+     "mean": 70.53,
+     "low": 69.56,
+     "high": 71.51
+    },
+    "delay_hours": {
+     "mean": 154.01,
+     "low": 150.96,
+     "high": 157.07
+    },
+    "main": 70.3,
+    "side": 70.8,
+    "eb_minutes": 4.91,
+    "wb_minutes": 4.57,
+    "cycle": 100.0,
+    "teleports": 4,
+    "unfinished": 0
+   },
+   "six_lane_build_demand": {
+    "delay_per_vehicle": {
+     "mean": 79.8,
+     "low": 77.48,
+     "high": 82.12
+    },
+    "delay_hours": {
+     "mean": 187.43,
+     "low": 181.5,
+     "high": 193.37
+    },
+    "main": 83.0,
+    "side": 75.3,
+    "eb_minutes": 5.14,
+    "wb_minutes": 4.89,
+    "cycle": 100.0,
+    "teleports": 1,
+    "unfinished": 0
+   },
+   "saving_per_vehicle": {
+    "mean": 37.4,
+    "low": 34.39,
+    "high": 40.4
+   },
+   "saving_hours": {
+    "mean": 81.68,
+    "low": 74.83,
+    "high": 88.53
+   },
+   "saving_hours_build_demand": {
+    "mean": 48.26,
+    "low": 39.81,
+    "high": 56.71
+   }
+  },
+  {
+   "year": 2027,
+   "period": "PM",
+   "four_lane": {
+    "delay_per_vehicle": {
+     "mean": 70.64,
+     "low": 68.93,
+     "high": 72.35
+    },
+    "delay_hours": {
+     "mean": 140.42,
+     "low": 136.04,
+     "high": 144.79
+    },
+    "main": 62.6,
+    "side": 76.9,
+    "eb_minutes": 4.78,
+    "wb_minutes": 4.8,
+    "cycle": 100.0,
+    "teleports": 12,
+    "unfinished": 0
+   },
+   "six_lane_same_demand": {
+    "delay_per_vehicle": {
+     "mean": 63.15,
+     "low": 62.26,
+     "high": 64.05
+    },
+    "delay_hours": {
+     "mean": 125.52,
+     "low": 122.83,
+     "high": 128.21
+    },
+    "main": 56.3,
+    "side": 68.5,
+    "eb_minutes": 4.43,
+    "wb_minutes": 4.75,
+    "cycle": 100.0,
+    "teleports": 11,
+    "unfinished": 0
+   },
+   "six_lane_build_demand": {
+    "delay_per_vehicle": {
+     "mean": 67.55,
+     "low": 66.75,
+     "high": 68.36
+    },
+    "delay_hours": {
+     "mean": 145.09,
+     "low": 142.77,
+     "high": 147.4
+    },
+    "main": 59.1,
+    "side": 74.1,
+    "eb_minutes": 4.53,
+    "wb_minutes": 4.82,
+    "cycle": 100.0,
+    "teleports": 14,
+    "unfinished": 0
+   },
+   "saving_per_vehicle": {
+    "mean": 7.49,
+    "low": 6.53,
+    "high": 8.44
+   },
+   "saving_hours": {
+    "mean": 14.9,
+    "low": 12.92,
+    "high": 16.88
+   },
+   "saving_hours_build_demand": {
+    "mean": -4.67,
+    "low": -10.26,
+    "high": 0.93
+   }
+  },
+  {
+   "year": 2047,
+   "period": "AM",
+   "four_lane": {
+    "delay_per_vehicle": {
+     "mean": 207.76,
+     "low": 193.14,
+     "high": 222.39
+    },
+    "delay_hours": {
+     "mean": 501.89,
+     "low": 463.9,
+     "high": 539.87
+    },
+    "main": 213.8,
+    "side": 199.3,
+    "eb_minutes": 6.09,
+    "wb_minutes": 8.62,
+    "cycle": 180.0,
+    "teleports": 71,
+    "unfinished": 0
+   },
+   "six_lane_same_demand": {
+    "delay_per_vehicle": {
+     "mean": 88.76,
+     "low": 86.39,
+     "high": 91.13
+    },
+    "delay_hours": {
+     "mean": 214.35,
+     "low": 207.07,
+     "high": 221.64
+    },
+    "main": 89.7,
+    "side": 87.5,
+    "eb_minutes": 5.14,
+    "wb_minutes": 4.96,
+    "cycle": 120.0,
+    "teleports": 0,
+    "unfinished": 0
+   },
+   "six_lane_build_demand": {
+    "delay_per_vehicle": {
+     "mean": 101.18,
+     "low": 97.07,
+     "high": 105.29
+    },
+    "delay_hours": {
+     "mean": 259.1,
+     "low": 247.16,
+     "high": 271.03
+    },
+    "main": 95.4,
+    "side": 109.1,
+    "eb_minutes": 5.26,
+    "wb_minutes": 4.83,
+    "cycle": 160.0,
+    "teleports": 0,
+    "unfinished": 0
+   },
+   "saving_per_vehicle": {
+    "mean": 119.01,
+    "low": 106.01,
+    "high": 132.0
+   },
+   "saving_hours": {
+    "mean": 287.53,
+    "low": 254.78,
+    "high": 320.29
+   },
+   "saving_hours_build_demand": {
+    "mean": 242.79,
+    "low": 205.13,
+    "high": 280.45
+   }
+  },
+  {
+   "year": 2047,
+   "period": "PM",
+   "four_lane": {
+    "delay_per_vehicle": {
+     "mean": 88.28,
+     "low": 87.02,
+     "high": 89.54
+    },
+    "delay_hours": {
+     "mean": 194.17,
+     "low": 191.14,
+     "high": 197.21
+    },
+    "main": 78.2,
+    "side": 96.2,
+    "eb_minutes": 4.92,
+    "wb_minutes": 5.76,
+    "cycle": 120.0,
+    "teleports": 7,
+    "unfinished": 0
+   },
+   "six_lane_same_demand": {
+    "delay_per_vehicle": {
+     "mean": 67.79,
+     "low": 66.78,
+     "high": 68.81
+    },
+    "delay_hours": {
+     "mean": 149.11,
+     "low": 146.69,
+     "high": 151.54
+    },
+    "main": 60.1,
+    "side": 73.9,
+    "eb_minutes": 4.58,
+    "wb_minutes": 4.85,
+    "cycle": 100.0,
+    "teleports": 6,
+    "unfinished": 0
+   },
+   "six_lane_build_demand": {
+    "delay_per_vehicle": {
+     "mean": 73.42,
+     "low": 71.15,
+     "high": 75.68
+    },
+    "delay_hours": {
+     "mean": 172.79,
+     "low": 166.94,
+     "high": 178.65
+    },
+    "main": 65.1,
+    "side": 80.0,
+    "eb_minutes": 4.71,
+    "wb_minutes": 5.02,
+    "cycle": 100.0,
+    "teleports": 7,
+    "unfinished": 0
+   },
+   "saving_per_vehicle": {
+    "mean": 20.49,
+    "low": 19.54,
+    "high": 21.44
+   },
+   "saving_hours": {
+    "mean": 45.06,
+    "low": 42.96,
+    "high": 47.16
+   },
+   "saving_hours_build_demand": {
+    "mean": 21.38,
+    "low": 16.84,
+    "high": 25.92
+   }
+  }
+ ],
+ "sweep": [
+  {
+   "period": "AM",
+   "scale": 0.8,
+   "four_lane": {
+    "mean": 71.65,
+    "low": 70.17,
+    "high": 73.12
+   },
+   "six_lane": {
+    "mean": 58.6,
+    "low": 57.85,
+    "high": 59.35
+   }
+  },
+  {
+   "period": "AM",
+   "scale": 0.9,
+   "four_lane": {
+    "mean": 84.04,
+    "low": 77.83,
+    "high": 90.24
+   },
+   "six_lane": {
+    "mean": 62.87,
+    "low": 61.01,
+    "high": 64.73
+   }
+  },
+  {
+   "period": "AM",
+   "scale": 1.0,
+   "four_lane": {
+    "mean": 108.71,
+    "low": 103.61,
+    "high": 113.81
+   },
+   "six_lane": {
+    "mean": 70.97,
+    "low": 69.32,
+    "high": 72.63
+   }
+  },
+  {
+   "period": "AM",
+   "scale": 1.1,
+   "four_lane": {
+    "mean": 189.14,
+    "low": 173.33,
+    "high": 204.94
+   },
+   "six_lane": {
+    "mean": 87.27,
+    "low": 82.19,
+    "high": 92.36
+   }
+  },
+  {
+   "period": "AM",
+   "scale": 1.2,
+   "four_lane": {
+    "mean": 305.59,
+    "low": 259.38,
+    "high": 351.8
+   },
+   "six_lane": {
+    "mean": 111.71,
+    "low": 93.73,
+    "high": 129.69
+   }
+  },
+  {
+   "period": "AM",
+   "scale": 1.3,
+   "four_lane": {
+    "mean": 527.99,
+    "low": 466.65,
+    "high": 589.34
+   },
+   "six_lane": {
+    "mean": 158.28,
+    "low": 134.31,
+    "high": 182.26
+   }
+  },
+  {
+   "period": "AM",
+   "scale": 1.4,
+   "four_lane": {
+    "mean": 717.79,
+    "low": 693.95,
+    "high": 741.63
+   },
+   "six_lane": {
+    "mean": 243.45,
+    "low": 233.83,
+    "high": 253.08
+   }
+  },
+  {
+   "period": "AM",
+   "scale": 1.5,
+   "four_lane": {
+    "mean": 902.31,
+    "low": 853.15,
+    "high": 951.47
+   },
+   "six_lane": {
+    "mean": 358.49,
+    "low": 340.06,
+    "high": 376.92
+   }
+  },
+  {
+   "period": "PM",
+   "scale": 0.8,
+   "four_lane": {
+    "mean": 59.77,
+    "low": 58.51,
+    "high": 61.03
+   },
+   "six_lane": {
+    "mean": 56.62,
+    "low": 55.45,
+    "high": 57.78
+   }
+  },
+  {
+   "period": "PM",
+   "scale": 0.9,
+   "four_lane": {
+    "mean": 64.27,
+    "low": 62.21,
+    "high": 66.32
+   },
+   "six_lane": {
+    "mean": 59.13,
+    "low": 57.53,
+    "high": 60.73
+   }
+  },
+  {
+   "period": "PM",
+   "scale": 1.0,
+   "four_lane": {
+    "mean": 71.05,
+    "low": 67.59,
+    "high": 74.51
+   },
+   "six_lane": {
+    "mean": 63.43,
+    "low": 61.51,
+    "high": 65.36
+   }
+  },
+  {
+   "period": "PM",
+   "scale": 1.1,
+   "four_lane": {
+    "mean": 93.8,
+    "low": 82.28,
+    "high": 105.33
+   },
+   "six_lane": {
+    "mean": 69.25,
+    "low": 68.01,
+    "high": 70.49
+   }
+  },
+  {
+   "period": "PM",
+   "scale": 1.2,
+   "four_lane": {
+    "mean": 100.95,
+    "low": 96.21,
+    "high": 105.7
+   },
+   "six_lane": {
+    "mean": 75.3,
+    "low": 71.57,
+    "high": 79.04
+   }
+  },
+  {
+   "period": "PM",
+   "scale": 1.3,
+   "four_lane": {
+    "mean": 156.55,
+    "low": 125.96,
+    "high": 187.13
+   },
+   "six_lane": {
+    "mean": 101.58,
+    "low": 94.26,
+    "high": 108.9
+   }
+  },
+  {
+   "period": "PM",
+   "scale": 1.4,
+   "four_lane": {
+    "mean": 178.95,
+    "low": 150.7,
+    "high": 207.19
+   },
+   "six_lane": {
+    "mean": 113.03,
+    "low": 100.11,
+    "high": 125.94
+   }
+  },
+  {
+   "period": "PM",
+   "scale": 1.5,
+   "four_lane": {
+    "mean": 266.93,
+    "low": 234.85,
+    "high": 299.02
+   },
+   "six_lane": {
+    "mean": 152.08,
+    "low": 131.75,
+    "high": 172.4
+   }
+  }
+ ],
+ "gdot": {
+  "signals": [
+   {
+    "condition": "2027_build",
+    "period": "AM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "delay_hours": 54.2
+   },
+   {
+    "condition": "2027_build",
+    "period": "AM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "delay_hours": null
+   },
+   {
+    "condition": "2027_build",
+    "period": "AM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "delay_hours": 4.3
+   },
+   {
+    "condition": "2027_build",
+    "period": "AM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "delay_hours": 13.3
+   },
+   {
+    "condition": "2027_build",
+    "period": "AM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "delay_hours": 12.5
+   },
+   {
+    "condition": "2027_build",
+    "period": "AM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "delay_hours": 10.8
+   },
+   {
+    "condition": "2027_build",
+    "period": "AM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "delay_hours": 46.4
+   },
+   {
+    "condition": "2027_build",
+    "period": "PM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "delay_hours": 44.9
+   },
+   {
+    "condition": "2027_build",
+    "period": "PM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "delay_hours": null
+   },
+   {
+    "condition": "2027_build",
+    "period": "PM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "delay_hours": 2.3
+   },
+   {
+    "condition": "2027_build",
+    "period": "PM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "delay_hours": 3.6
+   },
+   {
+    "condition": "2027_build",
+    "period": "PM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "delay_hours": 9.0
+   },
+   {
+    "condition": "2027_build",
+    "period": "PM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "delay_hours": 8.0
+   },
+   {
+    "condition": "2027_build",
+    "period": "PM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "delay_hours": 49.5
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "delay_hours": 50.2
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "delay_hours": 7.8
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "delay_hours": 9.2
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "delay_hours": 24.9
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "delay_hours": 11.0
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "delay_hours": 9.7
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "delay_hours": 41.8
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "delay_hours": 52.1
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "delay_hours": 5.6
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "delay_hours": 5.3
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "delay_hours": 7.4
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "delay_hours": 8.9
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "delay_hours": 11.5
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "delay_hours": 53.2
+   },
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "delay_hours": 64.0
+   },
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "delay_hours": 10.2
+   },
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "delay_hours": 7.1
+   },
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "delay_hours": 5.9
+   },
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "delay_hours": 17.2
+   },
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "delay_hours": 14.6
+   },
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "delay_hours": 49.4
+   },
+   {
+    "condition": "2047_build",
+    "period": "PM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "delay_hours": 60.6
+   },
+   {
+    "condition": "2047_build",
+    "period": "PM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "delay_hours": 3.3
+   },
+   {
+    "condition": "2047_build",
+    "period": "PM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "delay_hours": 3.3
+   },
+   {
+    "condition": "2047_build",
+    "period": "PM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "delay_hours": 13.3
+   },
+   {
+    "condition": "2047_build",
+    "period": "PM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "delay_hours": 12.0
+   },
+   {
+    "condition": "2047_build",
+    "period": "PM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "delay_hours": 17.8
+   },
+   {
+    "condition": "2047_build",
+    "period": "PM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "delay_hours": 56.3
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "AM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "delay_hours": 48.2
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "AM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "delay_hours": 25.0
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "AM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "delay_hours": 24.3
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "AM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "delay_hours": 54.8
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "AM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "delay_hours": 14.0
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "AM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "delay_hours": 11.7
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "AM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "delay_hours": 49.1
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "PM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "delay_hours": 72.1
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "PM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "delay_hours": 6.4
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "PM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "delay_hours": 6.1
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "PM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "delay_hours": 8.7
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "PM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "delay_hours": 10.5
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "PM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "delay_hours": 11.3
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "PM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "delay_hours": 60.8
+   }
+  ],
+  "totals": {
+   "2027_AM": {
+    "no_build_hours": 146.8,
+    "build_hours": 141.4,
+    "end_signal_share": 0.595
+   },
+   "2027_PM": {
+    "no_build_hours": 138.3,
+    "build_hours": 117.4,
+    "end_signal_share": 0.732
+   },
+   "2047_AM": {
+    "no_build_hours": 227.1,
+    "build_hours": 168.4,
+    "end_signal_share": 0.428
+   },
+   "2047_PM": {
+    "no_build_hours": 175.9,
+    "build_hours": 166.6,
+    "end_signal_share": 0.756
+   }
+  },
+  "summary_table": {
+   "build_reports": 26,
+   "build_mismatches": 24,
+   "no_build_reports": 28,
+   "no_build_mismatches": 4
+  },
+  "overfull_reports": [
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "kimball_bridge",
+    "ring_sum": 218.3
+   },
+   {
+    "condition": "2047_build",
+    "period": "AM",
+    "signal": "north_point",
+    "ring_sum": 222.0
+   },
+   {
+    "condition": "2047_no_build",
+    "period": "AM",
+    "signal": "north_point",
+    "ring_sum": 226.9
+   }
+  ]
+ },
+ "replication": {
+  "lane_groups": 311,
+  "median_error": 0.049,
+  "mean_error": 0.75,
+  "within_2s": 0.907,
+  "correlation": 0.9988,
+  "points": [
+   [
+    86.9,
+    87.1
+   ],
+   [
+    10.5,
+    10.5
+   ],
+   [
+    16.1,
+    18.6
+   ],
+   [
+    64.7,
+    64.7
+   ],
+   [
+    5.4,
+    5.4
+   ],
+   [
+    2.3,
+    2.3
+   ],
+   [
+    84.4,
+    84.3
+   ],
+   [
+    89.2,
+    89.2
+   ],
+   [
+    74.3,
+    74.2
+   ],
+   [
+    91.1,
+    91.3
+   ],
+   [
+    70.4,
+    70.4
+   ],
+   [
+    68.7,
+    68.3
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    1.2,
+    1.2
+   ],
+   [
+    90.2,
+    90.2
+   ],
+   [
+    4.0,
+    4.0
+   ],
+   [
+    1.6,
+    2.1
+   ],
+   [
+    79.3,
+    79.3
+   ],
+   [
+    74.0,
+    74.0
+   ],
+   [
+    179.2,
+    178.8
+   ],
+   [
+    93.2,
+    93.0
+   ],
+   [
+    90.9,
+    90.8
+   ],
+   [
+    102.2,
+    102.5
+   ],
+   [
+    8.8,
+    8.8
+   ],
+   [
+    23.5,
+    18.8
+   ],
+   [
+    0.1,
+    0.0
+   ],
+   [
+    0.6,
+    0.6
+   ],
+   [
+    0.6,
+    0.6
+   ],
+   [
+    90.6,
+    90.3
+   ],
+   [
+    101.3,
+    101.3
+   ],
+   [
+    77.9,
+    78.0
+   ],
+   [
+    104.0,
+    103.9
+   ],
+   [
+    73.8,
+    73.8
+   ],
+   [
+    80.5,
+    80.2
+   ],
+   [
+    30.5,
+    30.4
+   ],
+   [
+    10.1,
+    28.4
+   ],
+   [
+    90.1,
+    90.0
+   ],
+   [
+    5.0,
+    5.0
+   ],
+   [
+    1.5,
+    1.7
+   ],
+   [
+    82.9,
+    82.9
+   ],
+   [
+    76.5,
+    76.4
+   ],
+   [
+    221.9,
+    221.3
+   ],
+   [
+    95.6,
+    95.6
+   ],
+   [
+    93.2,
+    93.3
+   ],
+   [
+    79.2,
+    79.4
+   ],
+   [
+    11.4,
+    11.4
+   ],
+   [
+    39.7,
+    44.8
+   ],
+   [
+    57.0,
+    57.0
+   ],
+   [
+    1.3,
+    1.3
+   ],
+   [
+    3.0,
+    3.0
+   ],
+   [
+    85.7,
+    85.8
+   ],
+   [
+    86.2,
+    86.2
+   ],
+   [
+    72.9,
+    73.0
+   ],
+   [
+    90.3,
+    90.4
+   ],
+   [
+    68.1,
+    68.2
+   ],
+   [
+    56.2,
+    55.8
+   ],
+   [
+    3.4,
+    3.4
+   ],
+   [
+    4.7,
+    4.8
+   ],
+   [
+    69.9,
+    67.3
+   ],
+   [
+    10.7,
+    10.7
+   ],
+   [
+    14.4,
+    14.4
+   ],
+   [
+    66.4,
+    66.4
+   ],
+   [
+    61.4,
+    61.4
+   ],
+   [
+    76.8,
+    76.7
+   ],
+   [
+    75.9,
+    75.9
+   ],
+   [
+    95.2,
+    95.4
+   ],
+   [
+    27.1,
+    27.1
+   ],
+   [
+    47.4,
+    47.5
+   ],
+   [
+    0.1,
+    0.0
+   ],
+   [
+    0.7,
+    0.7
+   ],
+   [
+    1.5,
+    1.5
+   ],
+   [
+    91.1,
+    91.1
+   ],
+   [
+    117.3,
+    117.3
+   ],
+   [
+    107.1,
+    106.9
+   ],
+   [
+    78.2,
+    78.2
+   ],
+   [
+    65.2,
+    65.2
+   ],
+   [
+    23.1,
+    23.0
+   ],
+   [
+    25.0,
+    25.0
+   ],
+   [
+    68.8,
+    66.5
+   ],
+   [
+    11.7,
+    11.7
+   ],
+   [
+    17.0,
+    17.0
+   ],
+   [
+    71.3,
+    71.2
+   ],
+   [
+    62.9,
+    62.9
+   ],
+   [
+    80.2,
+    80.1
+   ],
+   [
+    78.1,
+    78.0
+   ],
+   [
+    0.7,
+    0.7
+   ],
+   [
+    7.6,
+    7.5
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.7,
+    0.7
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    0.1,
+    0.1
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    27.4,
+    27.4
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    1.2,
+    1.2
+   ],
+   [
+    0.1,
+    0.1
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    8.8,
+    8.8
+   ],
+   [
+    2.8,
+    2.8
+   ],
+   [
+    0.5,
+    0.5
+   ],
+   [
+    1.1,
+    1.1
+   ],
+   [
+    0.2,
+    0.2
+   ],
+   [
+    0.7,
+    0.7
+   ],
+   [
+    7.4,
+    7.4
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.6,
+    0.6
+   ],
+   [
+    0.8,
+    0.8
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.8,
+    0.8
+   ],
+   [
+    22.4,
+    22.4
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.8,
+    0.8
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    1.2,
+    1.2
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    0.1,
+    0.1
+   ],
+   [
+    2.8,
+    2.8
+   ],
+   [
+    1.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.7,
+    1.7
+   ],
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.1,
+    0.1
+   ],
+   [
+    0.6,
+    0.6
+   ],
+   [
+    24.9,
+    24.9
+   ],
+   [
+    0.6,
+    0.6
+   ],
+   [
+    8.1,
+    8.2
+   ],
+   [
+    0.8,
+    0.8
+   ],
+   [
+    54.4,
+    53.5
+   ],
+   [
+    0.7,
+    0.7
+   ],
+   [
+    9.4,
+    9.4
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    11.0,
+    10.9
+   ],
+   [
+    0.2,
+    0.2
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    1.8,
+    1.8
+   ],
+   [
+    0.7,
+    0.7
+   ],
+   [
+    23.0,
+    23.1
+   ],
+   [
+    11.6,
+    11.6
+   ],
+   [
+    2.0,
+    2.0
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    68.2,
+    68.0
+   ],
+   [
+    78.7,
+    76.9
+   ],
+   [
+    10.3,
+    10.3
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    0.1,
+    0.1
+   ],
+   [
+    84.2,
+    83.7
+   ],
+   [
+    87.7,
+    86.4
+   ],
+   [
+    12.6,
+    12.6
+   ],
+   [
+    3.4,
+    3.4
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    71.8,
+    71.6
+   ],
+   [
+    78.7,
+    76.9
+   ],
+   [
+    11.7,
+    11.7
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    0.1,
+    0.1
+   ],
+   [
+    84.9,
+    84.3
+   ],
+   [
+    87.6,
+    86.3
+   ],
+   [
+    9.8,
+    9.8
+   ],
+   [
+    2.8,
+    2.8
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    72.1,
+    71.8
+   ],
+   [
+    91.6,
+    91.4
+   ],
+   [
+    78.7,
+    76.9
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    14.7,
+    14.7
+   ],
+   [
+    9.7,
+    9.7
+   ],
+   [
+    30.7,
+    30.7
+   ],
+   [
+    30.7,
+    30.7
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    12.2,
+    12.2
+   ],
+   [
+    4.4,
+    4.4
+   ],
+   [
+    58.5,
+    58.4
+   ],
+   [
+    58.9,
+    58.8
+   ],
+   [
+    0.5,
+    0.5
+   ],
+   [
+    17.0,
+    17.0
+   ],
+   [
+    10.9,
+    10.9
+   ],
+   [
+    30.2,
+    30.1
+   ],
+   [
+    30.2,
+    30.1
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    9.4,
+    9.4
+   ],
+   [
+    73.8,
+    73.9
+   ],
+   [
+    81.1,
+    88.5
+   ],
+   [
+    75.5,
+    75.4
+   ],
+   [
+    80.9,
+    80.8
+   ],
+   [
+    1.2,
+    1.2
+   ],
+   [
+    16.7,
+    16.7
+   ],
+   [
+    76.2,
+    76.2
+   ],
+   [
+    127.3,
+    127.7
+   ],
+   [
+    85.3,
+    85.3
+   ],
+   [
+    92.1,
+    92.2
+   ],
+   [
+    1.1,
+    1.1
+   ],
+   [
+    10.9,
+    10.9
+   ],
+   [
+    73.5,
+    76.3
+   ],
+   [
+    90.8,
+    95.4
+   ],
+   [
+    75.3,
+    75.3
+   ],
+   [
+    82.2,
+    82.0
+   ],
+   [
+    1.6,
+    1.6
+   ],
+   [
+    7.2,
+    7.3
+   ],
+   [
+    76.5,
+    76.5
+   ],
+   [
+    149.1,
+    148.6
+   ],
+   [
+    85.0,
+    85.0
+   ],
+   [
+    93.3,
+    95.3
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    10.5,
+    10.5
+   ],
+   [
+    73.4,
+    74.2
+   ],
+   [
+    84.2,
+    90.7
+   ],
+   [
+    75.3,
+    75.3
+   ],
+   [
+    82.2,
+    82.0
+   ],
+   [
+    0.3,
+    0.6
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    64.0,
+    64.0
+   ],
+   [
+    139.9,
+    139.8
+   ],
+   [
+    62.9,
+    62.8
+   ],
+   [
+    65.9,
+    64.4
+   ],
+   [
+    0.3,
+    0.3
+   ],
+   [
+    12.7,
+    12.7
+   ],
+   [
+    80.2,
+    82.1
+   ],
+   [
+    116.1,
+    116.6
+   ],
+   [
+    74.8,
+    74.8
+   ],
+   [
+    91.6,
+    98.4
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    69.0,
+    71.0
+   ],
+   [
+    335.9,
+    333.9
+   ],
+   [
+    70.1,
+    70.1
+   ],
+   [
+    92.1,
+    97.5
+   ],
+   [
+    43.4,
+    42.7
+   ],
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.2,
+    0.2
+   ],
+   [
+    79.2,
+    73.7
+   ],
+   [
+    38.6,
+    39.3
+   ],
+   [
+    22.0,
+    22.3
+   ],
+   [
+    89.5,
+    87.9
+   ],
+   [
+    84.7,
+    83.4
+   ],
+   [
+    88.4,
+    86.5
+   ],
+   [
+    83.4,
+    81.4
+   ],
+   [
+    69.3,
+    67.8
+   ],
+   [
+    30.2,
+    30.2
+   ],
+   [
+    27.4,
+    27.4
+   ],
+   [
+    58.9,
+    58.4
+   ],
+   [
+    35.3,
+    35.4
+   ],
+   [
+    38.7,
+    38.7
+   ],
+   [
+    94.8,
+    91.8
+   ],
+   [
+    84.3,
+    82.8
+   ],
+   [
+    95.0,
+    89.5
+   ],
+   [
+    73.7,
+    73.4
+   ],
+   [
+    57.1,
+    56.0
+   ],
+   [
+    0.7,
+    0.7
+   ],
+   [
+    0.2,
+    0.2
+   ],
+   [
+    78.1,
+    73.0
+   ],
+   [
+    39.2,
+    39.8
+   ],
+   [
+    19.8,
+    20.1
+   ],
+   [
+    92.2,
+    90.9
+   ],
+   [
+    91.3,
+    90.7
+   ],
+   [
+    92.2,
+    91.0
+   ],
+   [
+    91.0,
+    90.1
+   ],
+   [
+    40.5,
+    40.2
+   ],
+   [
+    19.3,
+    19.2
+   ],
+   [
+    17.2,
+    17.2
+   ],
+   [
+    93.2,
+    89.9
+   ],
+   [
+    61.8,
+    62.9
+   ],
+   [
+    79.2,
+    81.7
+   ],
+   [
+    73.0,
+    72.5
+   ],
+   [
+    85.6,
+    84.4
+   ],
+   [
+    95.5,
+    92.9
+   ],
+   [
+    91.4,
+    86.4
+   ],
+   [
+    52.0,
+    51.0
+   ],
+   [
+    0.6,
+    0.6
+   ],
+   [
+    0.2,
+    0.2
+   ],
+   [
+    78.0,
+    72.9
+   ],
+   [
+    38.6,
+    39.2
+   ],
+   [
+    20.4,
+    20.6
+   ],
+   [
+    92.0,
+    90.5
+   ],
+   [
+    89.9,
+    89.0
+   ],
+   [
+    89.5,
+    87.6
+   ],
+   [
+    88.2,
+    86.7
+   ],
+   [
+    58.0,
+    56.8
+   ],
+   [
+    17.6,
+    17.7
+   ],
+   [
+    5.2,
+    15.9
+   ],
+   [
+    77.9,
+    74.7
+   ],
+   [
+    35.9,
+    35.8
+   ],
+   [
+    40.8,
+    40.8
+   ],
+   [
+    61.9,
+    61.5
+   ],
+   [
+    72.0,
+    70.9
+   ],
+   [
+    76.9,
+    76.8
+   ],
+   [
+    76.0,
+    71.7
+   ],
+   [
+    0.4,
+    0.3
+   ],
+   [
+    0.2,
+    0.2
+   ],
+   [
+    77.1,
+    72.3
+   ],
+   [
+    40.3,
+    40.8
+   ],
+   [
+    18.4,
+    18.7
+   ],
+   [
+    106.3,
+    106.0
+   ],
+   [
+    89.5,
+    89.0
+   ],
+   [
+    93.4,
+    93.6
+   ],
+   [
+    94.2,
+    93.4
+   ],
+   [
+    44.4,
+    43.8
+   ],
+   [
+    20.7,
+    20.7
+   ],
+   [
+    6.2,
+    18.4
+   ],
+   [
+    76.9,
+    74.0
+   ],
+   [
+    50.0,
+    50.0
+   ],
+   [
+    51.3,
+    65.8
+   ],
+   [
+    61.0,
+    60.8
+   ],
+   [
+    76.1,
+    75.4
+   ],
+   [
+    80.0,
+    80.0
+   ],
+   [
+    75.9,
+    71.5
+   ]
+  ]
+ },
+ "validation": {
+  "geh_under_5": 1.0,
+  "movements": 310,
+  "signals": [
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "simulated": 12.3,
+    "gdot": 6.4
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "simulated": 75.3,
+    "gdot": 38.5
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "simulated": 50.3,
+    "gdot": 31.0
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "simulated": 22.4,
+    "gdot": 20.9
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "simulated": 52.0,
+    "gdot": 9.3
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "simulated": 42.6,
+    "gdot": 10.8
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "AM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "simulated": 10.9,
+    "gdot": 7.7
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "cotton_creek",
+    "name": "Cotton Creek / Brookside W",
+    "simulated": 20.0,
+    "gdot": 6.4
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "kimball_bridge",
+    "name": "Kimball Bridge Rd",
+    "simulated": 49.2,
+    "gdot": 53.0
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "north_point",
+    "name": "North Point Pkwy",
+    "simulated": 47.0,
+    "gdot": 40.4
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "park_bridge",
+    "name": "Park Bridge / Alexander",
+    "simulated": 30.5,
+    "gdot": 8.7
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "parkview",
+    "name": "Parkview / Southbridge",
+    "simulated": 11.7,
+    "gdot": 9.5
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "state_bridge",
+    "name": "State Bridge Way",
+    "simulated": 16.4,
+    "gdot": 15.2
+   },
+   {
+    "condition": "2027_no_build",
+    "period": "PM",
+    "signal": "vista_forest",
+    "name": "Vista Forest / Brookside E",
+    "simulated": 16.5,
+    "gdot": 6.3
+   }
+  ],
+  "westbound_throughput": {
+   "simulated": 2389,
+   "observed_2025": 2309
+  },
+  "teleports": 4,
+  "vehicles": 147836
+ },
+ "economics": {
+  "daily_hours_saved": 1326.0,
+  "hourly_saved": [
+   2.2,
+   1.1,
+   0.7,
+   0.8,
+   2.1,
+   6.1,
+   17.3,
+   62.2,
+   76.3,
+   45.3,
+   22.5,
+   30.3,
+   109.6,
+   105.7,
+   144.6,
+   194.9,
+   157.2,
+   126.0,
+   152.7,
+   53.8,
+   6.8,
+   4.0,
+   2.4,
+   1.4
+  ],
+  "hourly_scale": [
+   0.076,
+   0.037,
+   0.025,
+   0.028,
+   0.074,
+   0.212,
+   0.605,
+   0.95,
+   0.984,
+   0.909,
+   0.786,
+   0.84,
+   1.259,
+   1.255,
+   1.304,
+   1.406,
+   1.334,
+   1.28,
+   1.323,
+   1.101,
+   0.841,
+   0.632,
+   0.382,
+   0.216
+  ],
+  "hourly_count": [
+   295.5,
+   143.5,
+   95.5,
+   107.0,
+   288.0,
+   821.0,
+   2346.5,
+   3687.0,
+   3819.0,
+   3528.5,
+   3048.0,
+   3259.5,
+   3451.0,
+   3438.0,
+   3574.0,
+   3852.5,
+   3655.0,
+   3506.0,
+   3626.0,
+   3016.5,
+   2304.5,
+   1731.5,
+   1046.0,
+   592.5
+  ],
+  "design_hour_forecast": {
+   "AM": 3880.0,
+   "PM": 2740.0
+  },
+  "hours_above_pm_forecast": 8,
+  "peak_pm_scale": 1.406,
+  "present_value": 134369929,
+  "low": 111208158,
+  "high": 236177387,
+  "project_cost": 29196795,
+  "draws": 2000,
+  "share_above_cost": 1.0
+ }
+}

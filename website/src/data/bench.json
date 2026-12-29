@@ -1,0 +1,942 @@
+{
+ "signals": [
+  {
+   "id": "north_point",
+   "name": "North Point Pkwy",
+   "permittedLeft": false,
+   "splitPhased": false,
+   "lanes": {
+    "four_lane": {
+     "EB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "WB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "NB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "SB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     }
+    },
+    "six_lane": {
+     "NB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "SB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "EB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     },
+     "WB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     }
+    }
+   },
+   "volumes": {
+    "2027_no_build_AM": {
+     "EBU": 0,
+     "EBL": 185,
+     "EBT": 1205,
+     "EBR": 570,
+     "WBU": 0,
+     "WBL": 450,
+     "WBT": 1560,
+     "WBR": 425,
+     "NBU": 0,
+     "NBL": 75,
+     "NBT": 345,
+     "NBR": 110,
+     "SBU": 0,
+     "SBL": 235,
+     "SBT": 430,
+     "SBR": 170
+    },
+    "2027_no_build_PM": {
+     "EBU": 5,
+     "EBL": 105,
+     "EBT": 830,
+     "EBR": 275,
+     "WBU": 0,
+     "WBL": 160,
+     "WBT": 1220,
+     "WBR": 250,
+     "NBU": 0,
+     "NBL": 290,
+     "NBT": 305,
+     "NBR": 250,
+     "SBU": 0,
+     "SBL": 275,
+     "SBT": 310,
+     "SBR": 125
+    },
+    "2047_no_build_AM": {
+     "EBU": 0,
+     "EBL": 200,
+     "EBT": 1335,
+     "EBR": 630,
+     "WBU": 0,
+     "WBL": 500,
+     "WBT": 1720,
+     "WBR": 470,
+     "NBU": 0,
+     "NBL": 85,
+     "NBT": 385,
+     "NBR": 125,
+     "SBU": 0,
+     "SBL": 255,
+     "SBT": 475,
+     "SBR": 190
+    },
+    "2047_no_build_PM": {
+     "EBU": 5,
+     "EBL": 115,
+     "EBT": 910,
+     "EBR": 310,
+     "WBU": 0,
+     "WBL": 175,
+     "WBT": 1350,
+     "WBR": 275,
+     "NBU": 0,
+     "NBL": 320,
+     "NBT": 340,
+     "NBR": 275,
+     "SBU": 0,
+     "SBL": 310,
+     "SBT": 345,
+     "SBR": 135
+    }
+   }
+  },
+  {
+   "id": "cotton_creek",
+   "name": "Cotton Creek / Brookside W",
+   "permittedLeft": true,
+   "splitPhased": false,
+   "lanes": {
+    "four_lane": {
+     "EB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "NB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "SB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     }
+    },
+    "six_lane": {
+     "NB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "SB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "EB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     }
+    }
+   },
+   "volumes": {
+    "2027_no_build_AM": {
+     "EBU": 40,
+     "EBL": 15,
+     "EBT": 1375,
+     "EBR": 80,
+     "WBU": 15,
+     "WBL": 25,
+     "WBT": 2405,
+     "WBR": 15,
+     "NBU": 0,
+     "NBL": 40,
+     "NBT": 0,
+     "NBR": 5,
+     "SBU": 0,
+     "SBL": 25,
+     "SBT": 10,
+     "SBR": 25
+    },
+    "2027_no_build_PM": {
+     "EBU": 20,
+     "EBL": 20,
+     "EBT": 1230,
+     "EBR": 105,
+     "WBU": 20,
+     "WBL": 20,
+     "WBT": 1350,
+     "WBR": 45,
+     "NBU": 0,
+     "NBL": 170,
+     "NBT": 0,
+     "NBR": 20,
+     "SBU": 0,
+     "SBL": 35,
+     "SBT": 0,
+     "SBR": 25
+    },
+    "2047_no_build_AM": {
+     "EBU": 45,
+     "EBL": 15,
+     "EBT": 1520,
+     "EBR": 90,
+     "WBU": 15,
+     "WBL": 30,
+     "WBT": 2655,
+     "WBR": 15,
+     "NBU": 0,
+     "NBL": 45,
+     "NBT": 0,
+     "NBR": 5,
+     "SBU": 0,
+     "SBL": 30,
+     "SBT": 10,
+     "SBR": 30
+    },
+    "2047_no_build_PM": {
+     "EBU": 25,
+     "EBL": 25,
+     "EBT": 1360,
+     "EBR": 110,
+     "WBU": 25,
+     "WBL": 25,
+     "WBT": 1480,
+     "WBR": 50,
+     "NBU": 0,
+     "NBL": 190,
+     "NBT": 0,
+     "NBR": 25,
+     "SBU": 0,
+     "SBL": 35,
+     "SBT": 0,
+     "SBR": 30
+    }
+   }
+  },
+  {
+   "id": "vista_forest",
+   "name": "Vista Forest / Brookside E",
+   "permittedLeft": true,
+   "splitPhased": false,
+   "lanes": {
+    "four_lane": {
+     "EB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "NB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "SB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 0
+     }
+    },
+    "six_lane": {
+     "NB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "SB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 0
+     },
+     "EB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     }
+    }
+   },
+   "volumes": {
+    "2027_no_build_AM": {
+     "EBU": 15,
+     "EBL": 25,
+     "EBT": 1290,
+     "EBR": 65,
+     "WBU": 5,
+     "WBL": 75,
+     "WBT": 2330,
+     "WBR": 25,
+     "NBU": 0,
+     "NBL": 25,
+     "NBT": 0,
+     "NBR": 30,
+     "SBU": 0,
+     "SBL": 25,
+     "SBT": 0,
+     "SBR": 65
+    },
+    "2027_no_build_PM": {
+     "EBU": 15,
+     "EBL": 30,
+     "EBT": 1175,
+     "EBR": 85,
+     "WBU": 10,
+     "WBL": 85,
+     "WBT": 1280,
+     "WBR": 25,
+     "NBU": 0,
+     "NBL": 135,
+     "NBT": 5,
+     "NBR": 75,
+     "SBU": 0,
+     "SBL": 20,
+     "SBT": 0,
+     "SBR": 30
+    },
+    "2047_no_build_AM": {
+     "EBU": 15,
+     "EBL": 30,
+     "EBT": 1425,
+     "EBR": 75,
+     "WBU": 5,
+     "WBL": 85,
+     "WBT": 2570,
+     "WBR": 30,
+     "NBU": 0,
+     "NBL": 30,
+     "NBT": 0,
+     "NBR": 35,
+     "SBU": 0,
+     "SBL": 30,
+     "SBT": 0,
+     "SBR": 75
+    },
+    "2047_no_build_PM": {
+     "EBU": 15,
+     "EBL": 35,
+     "EBT": 1300,
+     "EBR": 90,
+     "WBU": 10,
+     "WBL": 100,
+     "WBT": 1415,
+     "WBR": 30,
+     "NBU": 0,
+     "NBL": 150,
+     "NBT": 5,
+     "NBR": 85,
+     "SBU": 0,
+     "SBL": 25,
+     "SBT": 0,
+     "SBR": 35
+    }
+   }
+  },
+  {
+   "id": "park_bridge",
+   "name": "Park Bridge / Alexander",
+   "permittedLeft": true,
+   "splitPhased": false,
+   "lanes": {
+    "four_lane": {
+     "EB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "NB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "SB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     }
+    },
+    "six_lane": {
+     "NB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "SB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "EB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     }
+    }
+   },
+   "volumes": {
+    "2027_no_build_AM": {
+     "EBU": 20,
+     "EBL": 95,
+     "EBT": 1215,
+     "EBR": 15,
+     "WBU": 5,
+     "WBL": 95,
+     "WBT": 2315,
+     "WBR": 60,
+     "NBU": 0,
+     "NBL": 15,
+     "NBT": 10,
+     "NBR": 25,
+     "SBU": 0,
+     "SBL": 55,
+     "SBT": 30,
+     "SBR": 120
+    },
+    "2027_no_build_PM": {
+     "EBU": 5,
+     "EBL": 20,
+     "EBT": 1195,
+     "EBR": 40,
+     "WBU": 40,
+     "WBL": 85,
+     "WBT": 1320,
+     "WBR": 100,
+     "NBU": 0,
+     "NBL": 20,
+     "NBT": 35,
+     "NBR": 225,
+     "SBU": 0,
+     "SBL": 90,
+     "SBT": 5,
+     "SBR": 45
+    },
+    "2047_no_build_AM": {
+     "EBU": 25,
+     "EBL": 105,
+     "EBT": 1345,
+     "EBR": 15,
+     "WBU": 5,
+     "WBL": 105,
+     "WBT": 2555,
+     "WBR": 70,
+     "NBU": 0,
+     "NBL": 15,
+     "NBT": 10,
+     "NBR": 30,
+     "SBU": 0,
+     "SBL": 65,
+     "SBT": 35,
+     "SBR": 135
+    },
+    "2047_no_build_PM": {
+     "EBU": 5,
+     "EBL": 25,
+     "EBT": 1320,
+     "EBR": 45,
+     "WBU": 45,
+     "WBL": 90,
+     "WBT": 1460,
+     "WBR": 110,
+     "NBU": 0,
+     "NBL": 25,
+     "NBT": 40,
+     "NBR": 250,
+     "SBU": 0,
+     "SBL": 95,
+     "SBT": 5,
+     "SBR": 50
+    }
+   }
+  },
+  {
+   "id": "parkview",
+   "name": "Parkview / Southbridge",
+   "permittedLeft": true,
+   "splitPhased": false,
+   "lanes": {
+    "four_lane": {
+     "EB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     },
+     "NB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 1,
+      "right": 1
+     },
+     "SB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 1,
+      "right": 1
+     }
+    },
+    "six_lane": {
+     "NB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 1,
+      "right": 1
+     },
+     "SB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 1,
+      "right": 1
+     },
+     "EB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     }
+    }
+   },
+   "volumes": {
+    "2027_no_build_AM": {
+     "EBU": 5,
+     "EBL": 40,
+     "EBT": 1140,
+     "EBR": 65,
+     "WBU": 0,
+     "WBL": 40,
+     "WBT": 2230,
+     "WBR": 135,
+     "NBU": 0,
+     "NBL": 130,
+     "NBT": 10,
+     "NBR": 15,
+     "SBU": 0,
+     "SBL": 70,
+     "SBT": 15,
+     "SBR": 140
+    },
+    "2027_no_build_PM": {
+     "EBU": 15,
+     "EBL": 55,
+     "EBT": 1395,
+     "EBR": 85,
+     "WBU": 5,
+     "WBL": 30,
+     "WBT": 1360,
+     "WBR": 70,
+     "NBU": 0,
+     "NBL": 85,
+     "NBT": 10,
+     "NBR": 45,
+     "SBU": 0,
+     "SBL": 65,
+     "SBT": 10,
+     "SBR": 55
+    },
+    "2047_no_build_AM": {
+     "EBU": 5,
+     "EBL": 45,
+     "EBT": 1260,
+     "EBR": 75,
+     "WBU": 0,
+     "WBL": 45,
+     "WBT": 2465,
+     "WBR": 145,
+     "NBU": 0,
+     "NBL": 145,
+     "NBT": 10,
+     "NBR": 15,
+     "SBU": 0,
+     "SBL": 80,
+     "SBT": 15,
+     "SBR": 155
+    },
+    "2047_no_build_PM": {
+     "EBU": 15,
+     "EBL": 65,
+     "EBT": 1540,
+     "EBR": 90,
+     "WBU": 5,
+     "WBL": 35,
+     "WBT": 1495,
+     "WBR": 80,
+     "NBU": 0,
+     "NBL": 90,
+     "NBT": 10,
+     "NBR": 50,
+     "SBU": 0,
+     "SBL": 75,
+     "SBT": 10,
+     "SBR": 65
+    }
+   }
+  },
+  {
+   "id": "state_bridge",
+   "name": "State Bridge Way",
+   "permittedLeft": true,
+   "splitPhased": true,
+   "lanes": {
+    "four_lane": {
+     "EB": {
+      "left": 0,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 0
+     },
+     "NB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "SB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 1,
+      "right": 1
+     }
+    },
+    "six_lane": {
+     "NB": {
+      "left": 0,
+      "shared_left_through": 1,
+      "through": 0,
+      "right": 1
+     },
+     "SB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 1,
+      "right": 1
+     },
+     "EB": {
+      "left": 0,
+      "shared_left_through": 0,
+      "through": 3,
+      "right": 1
+     },
+     "WB": {
+      "left": 1,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 0
+     }
+    }
+   },
+   "volumes": {
+    "2027_no_build_AM": {
+     "EBU": 0,
+     "EBL": 0,
+     "EBT": 1165,
+     "EBR": 50,
+     "WBU": 0,
+     "WBL": 100,
+     "WBT": 1430,
+     "WBR": 0,
+     "NBU": 0,
+     "NBL": 80,
+     "NBT": 0,
+     "NBR": 90,
+     "SBU": 0,
+     "SBL": 5,
+     "SBT": 35,
+     "SBR": 10
+    },
+    "2027_no_build_PM": {
+     "EBU": 0,
+     "EBL": 0,
+     "EBT": 1435,
+     "EBR": 55,
+     "WBU": 0,
+     "WBL": 90,
+     "WBT": 760,
+     "WBR": 0,
+     "NBU": 0,
+     "NBL": 45,
+     "NBT": 0,
+     "NBR": 125,
+     "SBU": 0,
+     "SBL": 5,
+     "SBT": 35,
+     "SBR": 0
+    },
+    "2047_no_build_AM": {
+     "EBU": 0,
+     "EBL": 0,
+     "EBT": 1285,
+     "EBR": 55,
+     "WBU": 0,
+     "WBL": 110,
+     "WBT": 1585,
+     "WBR": 0,
+     "NBU": 0,
+     "NBL": 85,
+     "NBT": 0,
+     "NBR": 95,
+     "SBU": 0,
+     "SBL": 5,
+     "SBT": 40,
+     "SBR": 10
+    },
+    "2047_no_build_PM": {
+     "EBU": 0,
+     "EBL": 0,
+     "EBT": 1585,
+     "EBR": 65,
+     "WBU": 0,
+     "WBL": 95,
+     "WBT": 840,
+     "WBR": 0,
+     "NBU": 0,
+     "NBL": 50,
+     "NBT": 0,
+     "NBR": 135,
+     "SBU": 0,
+     "SBL": 5,
+     "SBT": 40,
+     "SBR": 0
+    }
+   }
+  },
+  {
+   "id": "kimball_bridge",
+   "name": "Kimball Bridge Rd",
+   "permittedLeft": false,
+   "splitPhased": false,
+   "lanes": {
+    "four_lane": {
+     "EB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "WB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "NB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "SB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     }
+    },
+    "six_lane": {
+     "NB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "SB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "EB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     },
+     "WB": {
+      "left": 2,
+      "shared_left_through": 0,
+      "through": 2,
+      "right": 1
+     }
+    }
+   },
+   "volumes": {
+    "2027_no_build_AM": {
+     "EBU": 0,
+     "EBL": 360,
+     "EBT": 795,
+     "EBR": 90,
+     "WBU": 0,
+     "WBL": 150,
+     "WBT": 1370,
+     "WBR": 160,
+     "NBU": 0,
+     "NBL": 130,
+     "NBT": 195,
+     "NBR": 170,
+     "SBU": 5,
+     "SBL": 105,
+     "SBT": 160,
+     "SBR": 35
+    },
+    "2027_no_build_PM": {
+     "EBU": 0,
+     "EBL": 765,
+     "EBT": 635,
+     "EBR": 160,
+     "WBU": 5,
+     "WBL": 265,
+     "WBT": 585,
+     "WBR": 315,
+     "NBU": 0,
+     "NBL": 100,
+     "NBT": 305,
+     "NBR": 265,
+     "SBU": 0,
+     "SBL": 90,
+     "SBT": 95,
+     "SBR": 175
+    },
+    "2047_no_build_AM": {
+     "EBU": 0,
+     "EBL": 400,
+     "EBT": 875,
+     "EBR": 95,
+     "WBU": 0,
+     "WBL": 165,
+     "WBT": 1515,
+     "WBR": 175,
+     "NBU": 0,
+     "NBL": 145,
+     "NBT": 215,
+     "NBR": 190,
+     "SBU": 5,
+     "SBL": 115,
+     "SBT": 175,
+     "SBR": 40
+    },
+    "2047_no_build_PM": {
+     "EBU": 0,
+     "EBL": 840,
+     "EBT": 705,
+     "EBR": 175,
+     "WBU": 5,
+     "WBL": 290,
+     "WBT": 645,
+     "WBR": 350,
+     "NBU": 0,
+     "NBL": 110,
+     "NBT": 340,
+     "NBR": 290,
+     "SBU": 0,
+     "SBL": 95,
+     "SBT": 105,
+     "SBR": 195
+    }
+   }
+  }
+ ]
+}

@@ -17,11 +17,11 @@ def net_root(tmp_path_factory):
     return tmp_path_factory.mktemp("net")
 
 
-@pytest.mark.parametrize("design", ["four_lane", "six_lane"])
+@pytest.mark.parametrize("design", ["four_lane", "spot_widening", "six_lane"])
 def test_network_matches_the_lane_diagrams(design, net_root):
     import sumolib
 
-    net, connections = build(design, net_root / design)
+    net, connections = build(design, net_root / f"{design}-base")
     graph = sumolib.net.readNet(str(net))
     for j, signal in enumerate(data.SIGNALS):
         for approach, lanes in timing.lane_counts(signal, design).items():

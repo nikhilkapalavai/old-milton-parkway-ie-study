@@ -36,27 +36,26 @@ def hourly_demand() -> pd.DataFrame:
                          "scale": [c / base[p] for c, p in zip(counts, period, strict=True)]})
 
 
-def savings_curve(sweep: pd.DataFrame, period: str) -> tuple[np.ndarray, np.ndarray]:
-    """Vehicle-hours saved per design hour by six lanes, one column per seed, by demand level."""
-    wide = sweep[sweep.period == period].pivot_table(index="scale", columns=["seed", "design"], values="delay_hours")
-    saved = wide.xs("four_lane", axis=1, level="design") - wide.xs("six_lane", axis=1, level="design")
-    return saved.index.to_numpy(), saved.to_numpy()
-
-
-def daily_savings(sweep: pd.DataFrame, growth: float = 1.0, rng: np.random.Generator | None = None) -> np.ndarray:
-    """Vehicle-hours saved in each hour of a weekday. With `rng`, resample seeds for uncertainty."""
-    hours = hourly_demand()
-    out = np.zeros(24)
+def savings_curves(sweep: pd.DataFrame) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Vehicle-hours saved per design hour by six lanes: demand levels, and one column per seed."""
+    out = {}
     for period in ("AM", "PM"):
-        scale, saved = savings_curve(sweep, period)
-        pick = rng.integers(0, saved.shape[1], saved.shape[1]) if rng is not None else slice(None)
-        mean = saved[:, pick].mean(axis=1)
-        for row in hours[hours.period == period].itertuples():
-            level = row.scale * growth
-            if level < scale[0]:  # below the simulated range, fall to zero with demand
-                out[row.hour] = mean[0] * level / scale[0]
-            else:  # above it, hold the last simulated value
-                out[row.hour] = np.interp(level, scale, mean)
+        runs = sweep[sweep.period == period]
+        wide = runs.pivot_table(index="scale", columns=["seed", "design"], values="delay_hours")
+        saved = wide.xs("four_lane", axis=1, level="design") - wide.xs("six_lane", axis=1, level="design")
+        out[period] = (saved.index.to_numpy(), saved.to_numpy())
+    return out
+
+
+def daily_savings(curves: dict, hours: pd.DataFrame, growth: float = 1.0, picks: dict | None = None) -> np.ndarray:
+    """Vehicle-hours saved in each hour of a weekday. `picks` resamples seeds for uncertainty."""
+    out = np.zeros(24)
+    for period, (scale, saved) in curves.items():
+        mean = saved[:, picks[period] if picks else slice(None)].mean(axis=1)
+        rows = (hours.period == period).to_numpy()
+        level = hours.scale.to_numpy()[rows] * growth
+        # Below the simulated range, let savings fall to zero with demand. Above it, hold the last value.
+        out[rows] = np.where(level < scale[0], mean[0] * level / scale[0], np.interp(level, scale, mean))
     return out
 
 
@@ -64,20 +63,22 @@ def present_value(annual: np.ndarray, rate: float = DISCOUNT) -> float:
     return float(np.sum(annual / (1 + rate) ** np.arange(1, len(annual) + 1)))
 
 
-def benefit(sweep: pd.DataFrame, growth=0.005, value=VALUE_OF_TIME, occupancy=OCCUPANCY, days=WEEKDAYS,
-            rate=DISCOUNT, years=YEARS, rng=None) -> float:
+def benefit(curves: dict, hours: pd.DataFrame, growth=0.005, value=VALUE_OF_TIME, occupancy=OCCUPANCY,
+            days=WEEKDAYS, rate=DISCOUNT, years=YEARS, picks=None) -> float:
     """Present value of travel time saved. Growth of 0.5% a year matches GDOT's 2027-2047 forecast."""
-    state = rng.integers(0, 2**31) if rng is not None else None
     anchors = np.array([0, years // 2, years])
-    levels = [daily_savings(sweep, (1 + growth) ** a, np.random.default_rng(state) if rng is not None else None).sum()
-              for a in anchors]
+    levels = [daily_savings(curves, hours, (1 + growth) ** a, picks).sum() for a in anchors]
     yearly = np.interp(np.arange(1, years + 1), anchors, levels) * days * occupancy * value
     return present_value(yearly, rate)
 
 
-def uncertainty(sweep: pd.DataFrame, draws: int = 2000, seed: int = 1) -> np.ndarray:
+def uncertainty(curves: dict, hours: pd.DataFrame, draws: int = 2000, seed: int = 1) -> np.ndarray:
     """Sample the valuation inputs and simulation noise together."""
     rng = np.random.default_rng(seed)
-    return np.array([benefit(sweep, growth=rng.uniform(0, 0.01), value=rng.uniform(20.10, 23.50),
-                             occupancy=rng.uniform(1.2, 1.5), days=rng.integers(240, 261),
-                             rate=rng.uniform(0.03, 0.07), rng=rng) for _ in range(draws)])
+    out = []
+    for _ in range(draws):
+        picks = {p: rng.integers(0, c[1].shape[1], c[1].shape[1]) for p, c in curves.items()}
+        out.append(benefit(curves, hours, growth=rng.uniform(0, 0.01), value=rng.uniform(20.10, 23.50),
+                           occupancy=rng.uniform(1.2, 1.5), days=rng.integers(240, 261),
+                           rate=rng.uniform(0.03, 0.07), picks=picks))
+    return np.array(out)

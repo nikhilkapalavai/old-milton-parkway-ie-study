@@ -1,11 +1,9 @@
-name: Publish traffic lab to GitHub Pages
+name: Publish website
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'website/**'
-      - '.github/workflows/pages.yml'
+    paths: ["website/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,19 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: website/package-lock.json
+        with: { node-version: "24", cache: npm, cache-dependency-path: website/package-lock.json }
       - run: npm ci
-      - name: Check TypeScript
-        run: npx tsc --noEmit
-      - name: Verify the browser model against saved Python results
-        run: node --experimental-strip-types lib/verify-model.mjs
-      - run: npm run build:pages
+      - run: npm test
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        with:
-          path: website/dist/pages
+        with: { path: website/dist }
 
   deploy:
     needs: build
@@ -48,6 +39,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy public website
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

@@ -86,7 +86,8 @@ def gdot_results() -> dict:
         for period in ("AM", "PM"):
             columns = [s for s in data.SIGNALS if not (year == 2027 and s == "cotton_creek")]
             a, b = (wide.loc[(f"{year}_{k}", period), columns].sum() for k in ("no_build", "build"))
-            share = wide.loc[(f"{year}_no_build", period), list(ENDS)].sum() / wide.loc[(f"{year}_no_build", period)].sum()
+            today = wide.loc[(f"{year}_no_build", period)]
+            share = today[list(ENDS)].sum() / today.sum()
             totals[f"{year}_{period}"] = {"no_build_hours": round(a, 1), "build_hours": round(b, 1),
                                           "end_signal_share": round(share, 3)}
     gaps = replication.summary_table_gaps()
@@ -126,7 +127,8 @@ def validation_results(runs: pd.DataFrame, movements: pd.DataFrame) -> dict:
     rows = [{"condition": c, "period": p, "signal": s, "name": data.NAMES[s],
              "simulated": round(r.total / r["count"], 1), "gdot": float(reports[c, p, s])}
             for (c, p, s), r in delay.iterrows() if (c, p, s) in reports.index]
-    link = m[(m.signal == "cotton_creek") & m.movement.str.startswith("WB") & (m.condition == "2020") & (m.period == "AM")]
+    existing = m[(m.condition == "2020") & (m.period == "AM")]
+    link = existing[(existing.signal == "cotton_creek") & existing.movement.str.startswith("WB")]
     counts = data.station_counts()
     observed = np.mean([sum(counts["lanes"][lane][h][d] for lane in ("Westbound Slow", "Westbound Fast"))
                         for h in (7, 8) for d in (0, 1)])
@@ -136,17 +138,18 @@ def validation_results(runs: pd.DataFrame, movements: pd.DataFrame) -> dict:
 
 
 def economics_results(sweep: pd.DataFrame) -> dict:
-    hours = economics.hourly_demand()
-    saved = economics.daily_savings(sweep)
-    draws = economics.uncertainty(sweep)
-    central = economics.benefit(sweep)
+    hours, curves = economics.hourly_demand(), economics.savings_curves(sweep)
+    saved = economics.daily_savings(curves, hours)
+    draws = economics.uncertainty(curves, hours)
+    central = economics.benefit(curves, hours)
     forecast = {p: economics.count_link_volume(p) for p in ("AM", "PM")}
     afternoon = hours[hours.period == "PM"]
     return {"daily_hours_saved": round(float(saved.sum()), 0), "hourly_saved": [round(float(v), 1) for v in saved],
             "hourly_scale": [round(float(v), 3) for v in hours.scale], "hourly_count": hours["count"].tolist(),
             "design_hour_forecast": forecast, "hours_above_pm_forecast": int((afternoon.scale > 1).sum()),
             "peak_pm_scale": round(float(afternoon.scale.max()), 3),
-            "present_value": round(central), "low": round(np.percentile(draws, 5)), "high": round(np.percentile(draws, 95)),
+            "present_value": round(central), "low": round(np.percentile(draws, 5)),
+            "high": round(np.percentile(draws, 95)),
             "project_cost": economics.PROJECT_COST, "draws": len(draws),
             "share_above_cost": round(float((draws > economics.PROJECT_COST).mean()), 3)}
 

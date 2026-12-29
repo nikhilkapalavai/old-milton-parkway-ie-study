@@ -128,8 +128,8 @@ def vehicle_types(tau: float = CAR_TAU) -> str:
             'speedFactor="normc(0.95,0.05,0.8,1.05)"/>')
 
 
-def write_routes(trips: pd.DataFrame, target) -> None:
-    lines = ["<routes>", vehicle_types()]
+def write_routes(trips: pd.DataFrame, target, tau: float | None = None) -> None:
+    lines = ["<routes>", vehicle_types(tau or CAR_TAU)]
     for t in trips.itertuples():
         kind = "truck" if t.truck else "car"
         place = 'departLane="best" departPos="random_free" departSpeed="max"' if t.kind == "driveway" else \

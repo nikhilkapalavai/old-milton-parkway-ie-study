@@ -11,7 +11,7 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="verify extracted inputs and the HCM replication")
     p = sub.add_parser("simulate", help="run one stage of the SUMO experiment")
-    p.add_argument("stage", choices=["validate", "cycles", "main", "sweep"])
+    p.add_argument("stage", choices=["validate", "cycles", "main", "sweep", "sensitivity"])
     p.add_argument("--out", type=Path, default=Path("results/simulation"))
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
@@ -19,9 +19,10 @@ def main() -> None:
     p = sub.add_parser("merge", help="combine the shards of a stage")
     p.add_argument("stage")
     p.add_argument("--out", type=Path, default=Path("results/simulation"))
-    sub.add_parser("report", help="summarize the simulations and redraw the figures")
+    p = sub.add_parser("report", help="summarize the simulations, redraw the figures and export website data")
+    p.add_argument("--net", type=Path, default=Path("work"), help="folder for the generated SUMO networks")
     p = sub.add_parser("playback", help="record vehicle trajectories for the website")
-    p.add_argument("design", choices=["four_lane", "six_lane"])
+    p.add_argument("design", choices=["four_lane", "spot_widening", "six_lane"])
     p.add_argument("period", choices=["AM", "PM"])
     p.add_argument("--results", type=Path, default=Path("results/simulation"))
     p.add_argument("--out", type=Path, default=Path("website/public/playback"))
@@ -49,9 +50,11 @@ def main() -> None:
     elif args.command == "report":
         from old_milton.analysis import summarize
         from old_milton.figures import draw_all
+        from old_milton.web import export
 
         summary = summarize()
         draw_all(summary)
+        export(summary, args.net)
         print(f"{summary['simulations']} simulations, {summary['vehicles_simulated']:,} vehicles summarized")
     elif args.command == "playback":
         from old_milton.experiment import best_cycles, tune
