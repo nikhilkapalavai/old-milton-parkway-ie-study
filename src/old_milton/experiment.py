@@ -160,7 +160,8 @@ def run_stage(stage: str, folder: Path, shard: int = 0, shards: int = 1, workers
                   f"{row['unfinished']} unfinished, {row['teleports']} teleports, {row['seconds']} s", flush=True)
     suffix = f"-{shard}" if shards > 1 else ""
     pd.DataFrame(rows).to_csv(folder / f"{stage}{suffix}.csv", index=False)
-    pd.concat(movements).to_csv(folder / f"{stage}_movements{suffix}.csv", index=False)
+    if stage in ("validate", "main"):  # per-movement detail is only analyzed for these
+        pd.concat(movements).round(3).to_csv(folder / f"{stage}_movements{suffix}.csv", index=False)
 
 
 def merge(stage: str, folder: Path) -> None:

@@ -1,51 +1,67 @@
-# Old Milton Parkway Traffic Simulation Study
+# Did Old Milton Parkway need six lanes?
 
-This repository contains an industrial engineering project studying GDOT Project 0017187 on SR 120 / Old Milton Parkway in Alpharetta, Georgia. The project asks whether the removal of mature median trees was necessary for traffic improvement, and what lower-impact alternatives could reduce congestion if the widening design still required tree removal.
+Georgia DOT is widening two miles of Old Milton Parkway (SR 120) in Alpharetta from four lanes to six. The median trees were cleared to make room. This project rebuilds the road in a traffic simulation from GDOT's own engineering data and asks whether better signal timing on four lanes could have done the job.
 
-The work is written as an exploratory, evidence-backed student project. It uses GDOT planning documents, OpenStreetMap corridor geometry, and a custom aggregate queue simulation to compare four-lane signal operations against six-lane widening scenarios. The model is intentionally transparent and reproducible, with assumptions stated directly in the report.
+**It could not.** With signals optimized the same way for both roads, six lanes cut average delay in the 2027 morning design hour from 109 to 71 seconds per vehicle (35%). In the afternoon the two are close at the volumes GDOT forecast, 71 against 63 seconds. But GDOT's own counter recorded 141% of that forecast in April 2025, and at that level four lanes average 182 seconds against 118.
 
-**Latest traffic-only study:** The [canopy tradeoff study](outputs/canopy_tradeoff/README.md) tests longer traffic periods and alternative signal plans across 858 runs. Assuming four lanes preserve the canopy, one candidate added approximately 8 seconds of modeled morning main-road delay, 5 seconds in the afternoon, and 17 seconds on cross streets compared with selected six-lane plans. The study documents limited capacity for demand growth and tests retiming with demand-reduction targets. These are conditional simulation results, not validated road performance. The website remains on the earlier model.
+**[See the interactive version →](https://nikhilkapalavai.github.io/old-milton-parkway-ie-study/)** It plays back the simulated traffic on both roads side by side.
 
-**September 11 validation update:** Read the [evidence and model audit](outputs/validation/README.md) before citing results. It documents project-caused county water relocation, a corrected State Bridge Way signal location, two days of public lane counts, and 315 sensitivity runs. Count-unit processing remains unresolved; these runs are not field calibration. The earlier claim that retiming matched widening is not a supported real-world conclusion. The original simulation, PDF and website remain on the earlier V2 version.
+![Average delay against demand for four lanes, spot widening and six lanes, morning and afternoon](docs/figures/demand_curves.png)
 
-**September 12 decision review:** [Was the canopy worth losing?](outputs/canopy_value/README.md) aggregates delay across modeled trips, values time using USDOT parameters, calculates the canopy/cost break-even thresholds, and stress-tests retimed four-lane plans across 80 demand and signal cases. Widening's time benefit is potentially substantial, but the missing canopy appraisal and comparable four-lane cost prevent a definitive verdict. This is an illustrative economic screen, not a full benefit-cost analysis.
+## Findings
 
-## Interactive Website
+| 2027 design hour, seconds of delay per vehicle | Morning | Afternoon |
+|---|---:|---:|
+| Four lanes | 109 | 71 |
+| Four lanes, widened only at North Point Parkway | 107 | 70 |
+| Six lanes | 71 | 63 |
+| Six lanes, with the extra traffic GDOT expects them to attract | 80 | 67 |
 
-Explore the traffic study in the public [Old Milton Traffic Lab](https://nikhilkapalavai.github.io/old-milton-parkway-ie-study/). Adjust road design, signal timing, and peak-hour demand; replay queues; compare alternatives; and inspect the tree and cost evidence.
+- **A smaller fix does not get there.** Adding lanes only at North Point Parkway, the busiest signal, recovers about 4% of the 2027 morning gain, which is too little to tell apart from zero.
+- **Cross streets gain even more than the main road.** Four lanes need a 180-second signal cycle to carry the morning volume. Six lanes manage with 100, so average cross-street delay falls from 125 to 71 seconds.
+- **The widening skips one of the two worst signals.** GDOT's design adds no through lane at Kimball Bridge Road. That signal and North Point Parkway held 60% of the corridor's delay in GDOT's 2027 morning analysis.
+- **GDOT's published analysis shows a much smaller gain.** Its signal reports imply that widening saves 4% of delay in the 2027 morning. They study each signal alone and assume 91% of through traffic arrives on green. Simulated with the same timing, 56% gets through with under 10 seconds of delay.
+- **The published tables do not agree with each other.** GDOT's summary table differs from the signal reports attached behind it in 24 of 26 widened cases.
+- **Whether it pays depends on which volumes you believe.** Time savings over 20 years are worth about $40M ($31–79M) at GDOT's forecast and $132M ($109–235M) at the 2025 counts, against a 2021 cost estimate of $29M. Crashes, construction delay and the trees are not included.
 
-Website source and setup instructions are in [website/](website/). The browser model reproduces all 280 original published Python runs. It uses historical forecasts and assumed operations, not live traffic. GitHub Pages serves the site without requiring a login. A notice links visitors to the later traffic study, stress test, and economic analysis; those later experiments have not been ported into the playground.
+## How it was built
 
-## Main Deliverables
+1. **Data extraction.** GDOT's analysis exists only as scanned pages in a 680-page PDF. The turning volumes were transcribed, and OCR rebuilt 54 signal-analysis reports as tables. Both sources check themselves: all 426 printed totals match, and every report's internal arithmetic reconciles.
+2. **Replication.** The Highway Capacity Manual delay equations, implemented in Python, reproduce 311 of GDOT's published delays with a median error of 0.05 seconds.
+3. **Simulation.** The corridor is modeled in SUMO with the real lanes, turn bays and signal phases, and drivers calibrated to GDOT's saturation flows. All 310 simulated turning movements match GDOT's volumes (GEH below 5).
+4. **Optimization.** An exhaustive split search and a platoon model for offsets time the signals. Every design and demand level goes through the same search.
+5. **Experiment.** 1,457 simulated hours covering 12 million vehicles, run in parallel on GitHub Actions. Designs are compared on identical trips, and tuning seeds are never reused for evaluation.
+6. **Sensitivity.** Six lanes stay ahead in all 15 cases with a longer merge, turn bays 30% longer or shorter, and queues that move off 4% faster or slower.
 
-- `outputs/canopy_value/` - decision review, aggregate delay valuation and reproducible break-even analysis
+Details are in [docs/methods.md](docs/methods.md).
 
-- `outputs/canopy_tradeoff/` - latest traffic-only study, competing delay objectives, capacity bounds and complete experiment outputs
-- `outputs/validation/` - latest evidence audit, corrected geometry and reproducible sensitivity tests
-- `outputs/traffic_simulation_study.pdf` - original V2 simulation report; read the later audit before citing
-- `outputs/old_milton_study.pdf` - earlier evidence review of the GDOT concept documents
-- `outputs/evidence_excerpt.pdf` - selected source pages from the GDOT documents
-- `outputs/project_plan.md` - project plan, research phases, and records-request draft
-- `outputs/simulation/` - reproducible model code, inputs, source snapshots, and results
+## Limits
 
-## Key Finding
+The simulated delays have not been checked against measured travel times, because none are public. One count station and two weekdays stand in for the whole corridor. The model stops at North Point Parkway, so queues from the GA 400 ramps are missing. [The full list](docs/methods.md#5-limits) is in the methods.
 
-The available public record supports GDOT's basic reason for using the median: inward widening avoided a much larger right-of-way footprint, higher costs, and more parcel impacts. It does not prove that every removed tree was unavoidable. The traffic simulation suggests that coordinated signal timing and peak-hour demand reduction could materially improve four-lane operations in moderate cases, but they are not a complete substitute under the heaviest stress assumptions without calibrated signal timing, turning movement counts, and field validation.
+An earlier version of this study found that four retimed lanes came close to six. [docs/corrections.md](docs/corrections.md) explains what was wrong with it.
 
-## Reproduce The Simulation
+## Run it
 
-From the repository root:
-
-```powershell
-python outputs/simulation/simulate.py
-python outputs/simulation/check_model.py
+```sh
+pip install -e .[sim,dev]
+old-milton check          # verify the extracted data and the HCM replication
+python -m pytest          # tests, including a short simulation
+old-milton report         # rebuild results/summary.json, the figures and the website data
 ```
 
-The simulation outputs are already included in `outputs/simulation/results.json`. The corridor network was derived from OpenStreetMap snapshots stored as compressed `.osm.gz` files in `outputs/simulation/`.
+The full experiment takes hours on a laptop. Start the "Simulation experiment" workflow from the Actions tab to run it on GitHub instead, or run part of it with `old-milton simulate main --shard 0 --shards 10`.
 
-## Data Notes
+```
+data/                 extracted GDOT tables, counts, map snapshots
+scripts/              OCR extraction, SUMO calibration, corridor measurement
+src/old_milton/       HCM model, signal timing, network, simulation, analysis
+results/              every simulation result, and summary.json
+website/              React and TypeScript site
+```
 
-The project does not use Google live traffic data. Google Maps does not provide historical or live traffic volumes through this workspace, so the reproducible model uses GDOT published forecasts and OpenStreetMap geometry. The report names this limitation directly.
+## Sources
 
-OpenStreetMap data is credited to OpenStreetMap contributors under the Open Database License: https://www.openstreetmap.org/copyright
+GDOT approved concept report and 2025 counts for [PI 0017187](https://www.dot.ga.gov/applications/geopi/Pages/Dashboard.aspx?ProjectId=0017187). Road layout © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL. Travel-time values from USDOT's 2026 benefit-cost guidance. Code is under the MIT license.
 
+This is a student project, not an official engineering study. Prepared with AI assistance.

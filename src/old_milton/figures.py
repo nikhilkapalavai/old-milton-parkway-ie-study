@@ -1,4 +1,4 @@
-"""Static figures for the README. Colors follow one rule: blue is four lanes, orange is six."""
+"""Static figures for the README. Blue is always four lanes, orange six, aqua the spot widening."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ import numpy as np  # noqa: E402
 
 from old_milton import data  # noqa: E402
 
-COLOR = {"four_lane": "#257de0", "six_lane": "#f47230"}
-LABEL = {"four_lane": "Four lanes, retimed", "six_lane": "Six lanes, retimed"}
+COLOR = {"four_lane": "#257de0", "spot_widening": "#00b894", "six_lane": "#f47230"}
+LABEL = {"four_lane": "Four lanes", "spot_widening": "Four lanes, widened at North Point only", "six_lane": "Six lanes"}
 INK, MUTED, GRID = "#191919", "#666666", "#e3e3e3"
 FOLDER = data.ROOT / "docs" / "figures"
 
@@ -36,21 +36,22 @@ def demand_curves(summary):
     for ax, period in zip(axes, ("AM", "PM"), strict=True):
         rows = [r for r in summary["sweep"] if r["period"] == period]
         x = [r["scale"] for r in rows]
-        for design in ("four_lane", "six_lane"):
+        for design in COLOR:
             y = [r[design]["mean"] for r in rows]
             ax.fill_between(x, [r[design]["low"] for r in rows], [r[design]["high"] for r in rows],
                             color=COLOR[design], alpha=0.12, lw=0)
             ax.plot(x, y, color=COLOR[design], lw=2, marker="o", ms=5, mec="white", mew=1.2, label=LABEL[design])
         ax.axvline(marks[period], color=MUTED, lw=1.5, ls=(0, (6, 4)), zorder=1)
-        ax.annotate(f"Counted, April 2025\n({marks[period]:.2f}x)", (marks[period], 0.98),
+        ax.annotate(f"Counted, April 2025\n({marks[period]:.0%})", (marks[period], 0.98),
                     xycoords=("data", "axes fraction"), xytext=(-6, 0), textcoords="offset points",
                     ha="right", va="top", color=MUTED, fontsize=9)
         ax.set_title("Morning design hour" if period == "AM" else "Afternoon design hour")
-        ax.set_xlabel("Demand, relative to GDOT's 2027 forecast")
+        ax.set_xlabel("Demand, as a share of GDOT's 2027 forecast")
+        ax.set_xticks(x, [f"{v:.0%}" for v in x])
         ax.grid(axis="x", visible=False)
         ax.set_ylim(0)
     axes[0].set_ylabel("Average delay per vehicle (s)")
-    axes[0].legend(frameon=False, loc="center left", bbox_to_anchor=(0, 0.62))
+    axes[1].legend(frameon=False, loc="center left", bbox_to_anchor=(0, 0.56))
     save(fig, "demand_curves")
 
 

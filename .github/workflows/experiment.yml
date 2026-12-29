@@ -52,6 +52,7 @@ jobs:
           path: |
             out/${{ matrix.stage }}-*.csv
             out/${{ matrix.stage }}_movements-*.csv
+          if-no-files-found: error
 
   playback:
     name: Record trajectories

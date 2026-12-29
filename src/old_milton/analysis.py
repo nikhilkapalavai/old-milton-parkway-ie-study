@@ -10,10 +10,11 @@ import pandas as pd
 from scipy import stats
 
 from old_milton import data, economics, replication
-from old_milton.experiment import SWEEP
+from old_milton.experiment import DESIGNS, SENSITIVITY_CASES, SWEEP, VARIANTS
 
 ENDS = ("north_point", "kimball_bridge")
-CASES = {"four_lane": ("four_lane", "no_build"), "six_lane_same_demand": ("six_lane", "no_build"),
+CASES = {"four_lane": ("four_lane", "no_build"), "spot_widening": ("spot_widening", "no_build"),
+         "six_lane_same_demand": ("six_lane", "no_build"),
          "six_lane_build_demand": ("six_lane", "build")}
 
 
@@ -53,6 +54,9 @@ def main_results(runs: pd.DataFrame) -> list[dict]:
             row["saving_per_vehicle"] = paired(runs, year, period, "four_lane", "six_lane_same_demand",
                                                "delay_per_vehicle")
             row["saving_hours"] = paired(runs, year, period, "four_lane", "six_lane_same_demand", "delay_hours")
+            row["spot_saving_per_vehicle"] = paired(runs, year, period, "four_lane", "spot_widening",
+                                                    "delay_per_vehicle")
+            row["spot_share"] = round(row["spot_saving_per_vehicle"]["mean"] / row["saving_per_vehicle"]["mean"], 3)
             row["saving_hours_build_demand"] = paired(runs, year, period, "four_lane", "six_lane_build_demand",
                                                       "delay_hours")
             out.append(row)
@@ -64,11 +68,36 @@ def sweep_results(runs: pd.DataFrame) -> list[dict]:
     for period in ("AM", "PM"):
         for scale in SWEEP:
             row = {"period": period, "scale": scale}
-            for design in ("four_lane", "six_lane"):
+            for design in DESIGNS:
                 r = runs[(runs.design == design) & (runs.period == period) & np.isclose(runs.scale, scale)]
                 row[design] = interval(r.delay_per_vehicle)
             out.append(row)
     return out
+
+
+def sensitivity_results(sensitivity: pd.DataFrame, main: pd.DataFrame) -> list[dict]:
+    """Delay per vehicle for each design under each changed assumption, on the same five seeds."""
+    both = pd.concat([main[main.seed <= 5].assign(variant="base"), sensitivity])
+    out = []
+    for condition, period in SENSITIVITY_CASES:
+        for name in VARIANTS:
+            r = both[(both.condition == condition) & (both.period == period) & (both.variant == name)]
+            mean = r.groupby("design").delay_per_vehicle.mean()
+            out.append({"condition": condition, "period": period, "variant": name,
+                        **{d: round(float(mean[d]), 1) for d in DESIGNS}})
+    return out
+
+
+def progression_results(movements: pd.DataFrame) -> dict:
+    """Share of mainline through vehicles that avoid stopping, against the share GDOT assumed."""
+    g = data.lane_groups()
+    assumed = g[(g.condition == "2027_no_build") & g.movement.isin(["EBT", "WBT"])]
+    m = movements[(movements.condition == "2027_no_build") & movements.movement.isin(["EBT", "WBT"])]
+    m = m[m.source == "gdot"]
+    return {p: {"assumed": round(float(np.average(assumed[assumed.period == p].arrive_on_green,
+                                                  weights=assumed[assumed.period == p].grp_flow)), 3),
+                "simulated": round(float(np.average(m[m.period == p].no_stop, weights=m[m.period == p]["count"])), 3)}
+            for p in ("AM", "PM")}
 
 
 def gdot_results() -> dict:
@@ -138,29 +167,32 @@ def validation_results(runs: pd.DataFrame, movements: pd.DataFrame) -> dict:
 
 
 def economics_results(sweep: pd.DataFrame) -> dict:
-    hours, curves = economics.hourly_demand(), economics.savings_curves(sweep)
-    saved = economics.daily_savings(curves, hours)
-    draws = economics.uncertainty(curves, hours)
-    central = economics.benefit(curves, hours)
-    forecast = {p: economics.count_link_volume(p) for p in ("AM", "PM")}
-    afternoon = hours[hours.period == "PM"]
-    return {"daily_hours_saved": round(float(saved.sum()), 0), "hourly_saved": [round(float(v), 1) for v in saved],
-            "hourly_scale": [round(float(v), 3) for v in hours.scale], "hourly_count": hours["count"].tolist(),
-            "design_hour_forecast": forecast, "hours_above_pm_forecast": int((afternoon.scale > 1).sum()),
-            "peak_pm_scale": round(float(afternoon.scale.max()), 3),
-            "present_value": round(central), "low": round(np.percentile(draws, 5)),
-            "high": round(np.percentile(draws, 95)),
-            "project_cost": economics.PROJECT_COST, "draws": len(draws),
-            "share_above_cost": round(float((draws > economics.PROJECT_COST).mean()), 3)}
+    """Value of time saved at two volume levels, because GDOT's afternoon forecast is well below its counts."""
+    counted, curves = economics.hourly_demand(), economics.savings_curves(sweep)
+    peak = counted.scale[counted.period == "PM"].max()
+    forecast = counted.assign(scale=counted.scale.where(counted.period == "AM", counted.scale / peak))
+    out = {"hourly_count": counted["count"].tolist(), "hourly_scale": [round(float(v), 3) for v in counted.scale],
+           "design_hour_forecast": {p: economics.count_link_volume(p) for p in ("AM", "PM")},
+           "hours_above_pm_forecast": int((counted.scale[counted.period == "PM"] > 1).sum()),
+           "peak_pm_scale": round(float(peak), 3), "project_cost": economics.PROJECT_COST}
+    for name, hours in (("counted", counted), ("forecast", forecast)):
+        draws = economics.uncertainty(curves, hours)
+        out[name] = {"daily_hours_saved": round(float(economics.daily_savings(curves, hours).sum())),
+                     "present_value": round(economics.benefit(curves, hours)),
+                     "low": round(np.percentile(draws, 5)), "high": round(np.percentile(draws, 95)),
+                     "share_above_cost": round(float((draws > economics.PROJECT_COST).mean()), 3)}
+    return out
 
 
 def summarize(folder: Path = data.RESULTS / "simulation") -> dict:
-    runs = {s: pd.read_csv(folder / f"{s}.csv") for s in ("cycles", "validate", "main", "sweep")}
+    runs = {s: pd.read_csv(folder / f"{s}.csv") for s in ("cycles", "validate", "main", "sweep", "sensitivity")}
     out = {
         "simulations": int(sum(len(r) for r in runs.values())),
         "vehicles_simulated": int(sum(r.vehicles.sum() for r in runs.values())),
         "main": main_results(runs["main"]),
         "sweep": sweep_results(runs["sweep"]),
+        "sensitivity": sensitivity_results(runs["sensitivity"], runs["main"]),
+        "progression": progression_results(pd.read_csv(folder / "validate_movements.csv")),
         "gdot": gdot_results(),
         "replication": replication_results(),
         "validation": validation_results(runs["validate"], pd.read_csv(folder / "validate_movements.csv")),

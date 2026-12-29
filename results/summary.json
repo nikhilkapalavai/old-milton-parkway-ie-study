@@ -1,81 +1,106 @@
 {
- "simulations": 860,
- "vehicles_simulated": 7310409,
+ "simulations": 1457,
+ "vehicles_simulated": 12268399,
  "main": [
   {
    "year": 2027,
    "period": "AM",
    "four_lane": {
     "delay_per_vehicle": {
-     "mean": 107.93,
-     "low": 104.86,
-     "high": 111.0
+     "mean": 108.62,
+     "low": 105.15,
+     "high": 112.09
     },
     "delay_hours": {
-     "mean": 235.69,
-     "low": 227.78,
-     "high": 243.61
+     "mean": 237.19,
+     "low": 228.72,
+     "high": 245.66
     },
-    "main": 95.9,
-    "side": 124.6,
-    "eb_minutes": 5.45,
-    "wb_minutes": 5.15,
+    "main": 96.6,
+    "side": 125.2,
+    "eb_minutes": 5.43,
+    "wb_minutes": 5.19,
     "cycle": 180.0,
-    "teleports": 3,
+    "teleports": 1,
+    "unfinished": 0
+   },
+   "spot_widening": {
+    "delay_per_vehicle": {
+     "mean": 107.25,
+     "low": 102.87,
+     "high": 111.63
+    },
+    "delay_hours": {
+     "mean": 234.22,
+     "low": 223.71,
+     "high": 244.73
+    },
+    "main": 91.6,
+    "side": 129.0,
+    "eb_minutes": 5.46,
+    "wb_minutes": 4.89,
+    "cycle": 200.0,
+    "teleports": 0,
     "unfinished": 0
    },
    "six_lane_same_demand": {
     "delay_per_vehicle": {
-     "mean": 70.53,
-     "low": 69.56,
-     "high": 71.51
+     "mean": 70.83,
+     "low": 69.87,
+     "high": 71.78
     },
     "delay_hours": {
-     "mean": 154.01,
-     "low": 150.96,
-     "high": 157.07
+     "mean": 154.65,
+     "low": 151.58,
+     "high": 157.72
     },
-    "main": 70.3,
-    "side": 70.8,
-    "eb_minutes": 4.91,
+    "main": 70.6,
+    "side": 71.1,
+    "eb_minutes": 4.92,
     "wb_minutes": 4.57,
     "cycle": 100.0,
-    "teleports": 4,
+    "teleports": 0,
     "unfinished": 0
    },
    "six_lane_build_demand": {
     "delay_per_vehicle": {
-     "mean": 79.8,
-     "low": 77.48,
-     "high": 82.12
+     "mean": 79.76,
+     "low": 77.36,
+     "high": 82.17
     },
     "delay_hours": {
-     "mean": 187.43,
-     "low": 181.5,
-     "high": 193.37
+     "mean": 187.34,
+     "low": 181.23,
+     "high": 193.46
     },
     "main": 83.0,
-    "side": 75.3,
-    "eb_minutes": 5.14,
-    "wb_minutes": 4.89,
+    "side": 75.2,
+    "eb_minutes": 5.13,
+    "wb_minutes": 4.9,
     "cycle": 100.0,
     "teleports": 1,
     "unfinished": 0
    },
    "saving_per_vehicle": {
-    "mean": 37.4,
-    "low": 34.39,
-    "high": 40.4
+    "mean": 37.8,
+    "low": 34.45,
+    "high": 41.14
    },
    "saving_hours": {
-    "mean": 81.68,
-    "low": 74.83,
-    "high": 88.53
+    "mean": 82.54,
+    "low": 75.08,
+    "high": 90.0
    },
+   "spot_saving_per_vehicle": {
+    "mean": 1.37,
+    "low": -1.22,
+    "high": 3.96
+   },
+   "spot_share": 0.036,
    "saving_hours_build_demand": {
-    "mean": 48.26,
-    "low": 39.81,
-    "high": 56.71
+    "mean": 49.85,
+    "low": 41.72,
+    "high": 57.98
    }
   },
   {
@@ -83,75 +108,100 @@
    "period": "PM",
    "four_lane": {
     "delay_per_vehicle": {
-     "mean": 70.64,
-     "low": 68.93,
-     "high": 72.35
+     "mean": 70.83,
+     "low": 69.29,
+     "high": 72.38
     },
     "delay_hours": {
-     "mean": 140.42,
-     "low": 136.04,
-     "high": 144.79
+     "mean": 140.8,
+     "low": 136.8,
+     "high": 144.8
     },
-    "main": 62.6,
-    "side": 76.9,
-    "eb_minutes": 4.78,
+    "main": 62.8,
+    "side": 77.1,
+    "eb_minutes": 4.79,
     "wb_minutes": 4.8,
     "cycle": 100.0,
-    "teleports": 12,
+    "teleports": 8,
+    "unfinished": 0
+   },
+   "spot_widening": {
+    "delay_per_vehicle": {
+     "mean": 69.64,
+     "low": 67.84,
+     "high": 71.44
+    },
+    "delay_hours": {
+     "mean": 138.43,
+     "low": 133.92,
+     "high": 142.93
+    },
+    "main": 63.6,
+    "side": 74.3,
+    "eb_minutes": 4.76,
+    "wb_minutes": 4.86,
+    "cycle": 100.0,
+    "teleports": 10,
     "unfinished": 0
    },
    "six_lane_same_demand": {
     "delay_per_vehicle": {
-     "mean": 63.15,
-     "low": 62.26,
-     "high": 64.05
+     "mean": 63.06,
+     "low": 62.04,
+     "high": 64.09
     },
     "delay_hours": {
-     "mean": 125.52,
-     "low": 122.83,
-     "high": 128.21
+     "mean": 125.34,
+     "low": 122.38,
+     "high": 128.31
     },
     "main": 56.3,
-    "side": 68.5,
-    "eb_minutes": 4.43,
+    "side": 68.3,
+    "eb_minutes": 4.44,
     "wb_minutes": 4.75,
     "cycle": 100.0,
-    "teleports": 11,
+    "teleports": 10,
     "unfinished": 0
    },
    "six_lane_build_demand": {
     "delay_per_vehicle": {
-     "mean": 67.55,
-     "low": 66.75,
-     "high": 68.36
+     "mean": 67.36,
+     "low": 66.55,
+     "high": 68.18
     },
     "delay_hours": {
-     "mean": 145.09,
-     "low": 142.77,
-     "high": 147.4
+     "mean": 144.68,
+     "low": 142.4,
+     "high": 146.95
     },
     "main": 59.1,
-    "side": 74.1,
+    "side": 73.8,
     "eb_minutes": 4.53,
-    "wb_minutes": 4.82,
+    "wb_minutes": 4.83,
     "cycle": 100.0,
-    "teleports": 14,
+    "teleports": 12,
     "unfinished": 0
    },
    "saving_per_vehicle": {
-    "mean": 7.49,
-    "low": 6.53,
-    "high": 8.44
+    "mean": 7.77,
+    "low": 7.04,
+    "high": 8.51
    },
    "saving_hours": {
-    "mean": 14.9,
-    "low": 12.92,
-    "high": 16.88
+    "mean": 15.45,
+    "low": 13.94,
+    "high": 16.96
    },
+   "spot_saving_per_vehicle": {
+    "mean": 1.2,
+    "low": 0.59,
+    "high": 1.81
+   },
+   "spot_share": 0.154,
    "saving_hours_build_demand": {
-    "mean": -4.67,
-    "low": -10.26,
-    "high": 0.93
+    "mean": -3.88,
+    "low": -8.87,
+    "high": 1.11
    }
   },
   {
@@ -159,75 +209,100 @@
    "period": "AM",
    "four_lane": {
     "delay_per_vehicle": {
-     "mean": 207.76,
-     "low": 193.14,
-     "high": 222.39
+     "mean": 194.44,
+     "low": 183.29,
+     "high": 205.59
     },
     "delay_hours": {
-     "mean": 501.89,
-     "low": 463.9,
-     "high": 539.87
+     "mean": 469.65,
+     "low": 440.15,
+     "high": 499.16
     },
-    "main": 213.8,
-    "side": 199.3,
+    "main": 192.7,
+    "side": 196.7,
+    "eb_minutes": 6.19,
+    "wb_minutes": 7.85,
+    "cycle": 200.0,
+    "teleports": 50,
+    "unfinished": 0
+   },
+   "spot_widening": {
+    "delay_per_vehicle": {
+     "mean": 167.27,
+     "low": 156.51,
+     "high": 178.04
+    },
+    "delay_hours": {
+     "mean": 404.09,
+     "low": 375.67,
+     "high": 432.52
+    },
+    "main": 155.0,
+    "side": 184.3,
     "eb_minutes": 6.09,
-    "wb_minutes": 8.62,
-    "cycle": 180.0,
-    "teleports": 71,
+    "wb_minutes": 6.48,
+    "cycle": 220.0,
+    "teleports": 14,
     "unfinished": 0
    },
    "six_lane_same_demand": {
     "delay_per_vehicle": {
-     "mean": 88.76,
-     "low": 86.39,
-     "high": 91.13
+     "mean": 89.35,
+     "low": 86.93,
+     "high": 91.76
     },
     "delay_hours": {
-     "mean": 214.35,
-     "low": 207.07,
-     "high": 221.64
+     "mean": 215.78,
+     "low": 208.39,
+     "high": 223.17
     },
-    "main": 89.7,
-    "side": 87.5,
+    "main": 86.9,
+    "side": 92.7,
     "eb_minutes": 5.14,
-    "wb_minutes": 4.96,
-    "cycle": 120.0,
-    "teleports": 0,
+    "wb_minutes": 4.87,
+    "cycle": 140.0,
+    "teleports": 2,
     "unfinished": 0
    },
    "six_lane_build_demand": {
     "delay_per_vehicle": {
-     "mean": 101.18,
-     "low": 97.07,
-     "high": 105.29
+     "mean": 100.98,
+     "low": 96.54,
+     "high": 105.43
     },
     "delay_hours": {
-     "mean": 259.1,
-     "low": 247.16,
-     "high": 271.03
+     "mean": 258.6,
+     "low": 245.71,
+     "high": 271.5
     },
-    "main": 95.4,
-    "side": 109.1,
-    "eb_minutes": 5.26,
+    "main": 95.3,
+    "side": 108.8,
+    "eb_minutes": 5.25,
     "wb_minutes": 4.83,
     "cycle": 160.0,
-    "teleports": 0,
+    "teleports": 1,
     "unfinished": 0
    },
    "saving_per_vehicle": {
-    "mean": 119.01,
-    "low": 106.01,
-    "high": 132.0
+    "mean": 105.09,
+    "low": 95.63,
+    "high": 114.55
    },
    "saving_hours": {
-    "mean": 287.53,
-    "low": 254.78,
-    "high": 320.29
+    "mean": 253.88,
+    "low": 229.86,
+    "high": 277.89
    },
+   "spot_saving_per_vehicle": {
+    "mean": 27.17,
+    "low": 21.32,
+    "high": 33.01
+   },
+   "spot_share": 0.259,
    "saving_hours_build_demand": {
-    "mean": 242.79,
-    "low": 205.13,
-    "high": 280.45
+    "mean": 211.05,
+    "low": 179.73,
+    "high": 242.37
    }
   },
   {
@@ -235,75 +310,100 @@
    "period": "PM",
    "four_lane": {
     "delay_per_vehicle": {
-     "mean": 88.28,
-     "low": 87.02,
-     "high": 89.54
+     "mean": 88.87,
+     "low": 87.7,
+     "high": 90.05
     },
     "delay_hours": {
-     "mean": 194.17,
-     "low": 191.14,
-     "high": 197.21
+     "mean": 195.48,
+     "low": 192.45,
+     "high": 198.5
+    },
+    "main": 78.4,
+    "side": 97.2,
+    "eb_minutes": 4.93,
+    "wb_minutes": 5.77,
+    "cycle": 120.0,
+    "teleports": 6,
+    "unfinished": 0
+   },
+   "spot_widening": {
+    "delay_per_vehicle": {
+     "mean": 86.94,
+     "low": 85.83,
+     "high": 88.05
+    },
+    "delay_hours": {
+     "mean": 191.23,
+     "low": 188.52,
+     "high": 193.93
     },
     "main": 78.2,
-    "side": 96.2,
+    "side": 93.9,
     "eb_minutes": 4.92,
-    "wb_minutes": 5.76,
+    "wb_minutes": 5.81,
     "cycle": 120.0,
-    "teleports": 7,
+    "teleports": 8,
     "unfinished": 0
    },
    "six_lane_same_demand": {
     "delay_per_vehicle": {
-     "mean": 67.79,
-     "low": 66.78,
-     "high": 68.81
+     "mean": 67.89,
+     "low": 67.0,
+     "high": 68.78
     },
     "delay_hours": {
-     "mean": 149.11,
-     "low": 146.69,
-     "high": 151.54
+     "mean": 149.33,
+     "low": 147.15,
+     "high": 151.5
     },
-    "main": 60.1,
-    "side": 73.9,
-    "eb_minutes": 4.58,
-    "wb_minutes": 4.85,
+    "main": 60.2,
+    "side": 74.0,
+    "eb_minutes": 4.59,
+    "wb_minutes": 4.86,
     "cycle": 100.0,
-    "teleports": 6,
+    "teleports": 9,
     "unfinished": 0
    },
    "six_lane_build_demand": {
     "delay_per_vehicle": {
-     "mean": 73.42,
-     "low": 71.15,
-     "high": 75.68
+     "mean": 73.41,
+     "low": 71.16,
+     "high": 75.65
     },
     "delay_hours": {
-     "mean": 172.79,
-     "low": 166.94,
-     "high": 178.65
+     "mean": 172.77,
+     "low": 167.01,
+     "high": 178.53
     },
-    "main": 65.1,
+    "main": 65.0,
     "side": 80.0,
-    "eb_minutes": 4.71,
-    "wb_minutes": 5.02,
+    "eb_minutes": 4.69,
+    "wb_minutes": 5.03,
     "cycle": 100.0,
-    "teleports": 7,
+    "teleports": 10,
     "unfinished": 0
    },
    "saving_per_vehicle": {
-    "mean": 20.49,
-    "low": 19.54,
-    "high": 21.44
+    "mean": 20.98,
+    "low": 20.08,
+    "high": 21.88
    },
    "saving_hours": {
-    "mean": 45.06,
-    "low": 42.96,
-    "high": 47.16
+    "mean": 46.15,
+    "low": 44.1,
+    "high": 48.21
    },
+   "spot_saving_per_vehicle": {
+    "mean": 1.93,
+    "low": 1.39,
+    "high": 2.47
+   },
+   "spot_share": 0.092,
    "saving_hours_build_demand": {
-    "mean": 21.38,
-    "low": 16.84,
-    "high": 25.92
+    "mean": 22.71,
+    "low": 18.22,
+    "high": 27.2
    }
   }
  ],
@@ -312,227 +412,463 @@
    "period": "AM",
    "scale": 0.8,
    "four_lane": {
-    "mean": 71.65,
-    "low": 70.17,
-    "high": 73.12
+    "mean": 71.93,
+    "low": 70.28,
+    "high": 73.58
+   },
+   "spot_widening": {
+    "mean": 70.65,
+    "low": 69.01,
+    "high": 72.29
    },
    "six_lane": {
-    "mean": 58.6,
-    "low": 57.85,
-    "high": 59.35
+    "mean": 58.62,
+    "low": 57.41,
+    "high": 59.82
    }
   },
   {
    "period": "AM",
    "scale": 0.9,
    "four_lane": {
-    "mean": 84.04,
-    "low": 77.83,
-    "high": 90.24
+    "mean": 84.53,
+    "low": 78.3,
+    "high": 90.75
+   },
+   "spot_widening": {
+    "mean": 84.72,
+    "low": 78.16,
+    "high": 91.29
    },
    "six_lane": {
-    "mean": 62.87,
-    "low": 61.01,
-    "high": 64.73
+    "mean": 63.06,
+    "low": 61.32,
+    "high": 64.8
    }
   },
   {
    "period": "AM",
    "scale": 1.0,
    "four_lane": {
-    "mean": 108.71,
-    "low": 103.61,
-    "high": 113.81
+    "mean": 109.62,
+    "low": 104.24,
+    "high": 114.99
+   },
+   "spot_widening": {
+    "mean": 108.97,
+    "low": 98.91,
+    "high": 119.03
    },
    "six_lane": {
-    "mean": 70.97,
-    "low": 69.32,
-    "high": 72.63
+    "mean": 71.44,
+    "low": 70.26,
+    "high": 72.62
    }
   },
   {
    "period": "AM",
    "scale": 1.1,
    "four_lane": {
-    "mean": 189.14,
-    "low": 173.33,
-    "high": 204.94
+    "mean": 190.76,
+    "low": 176.79,
+    "high": 204.74
+   },
+   "spot_widening": {
+    "mean": 164.93,
+    "low": 158.98,
+    "high": 170.89
    },
    "six_lane": {
-    "mean": 87.27,
-    "low": 82.19,
-    "high": 92.36
+    "mean": 88.23,
+    "low": 83.93,
+    "high": 92.53
    }
   },
   {
    "period": "AM",
    "scale": 1.2,
    "four_lane": {
-    "mean": 305.59,
-    "low": 259.38,
-    "high": 351.8
+    "mean": 306.09,
+    "low": 268.63,
+    "high": 343.55
+   },
+   "spot_widening": {
+    "mean": 255.44,
+    "low": 221.1,
+    "high": 289.77
    },
    "six_lane": {
-    "mean": 111.71,
-    "low": 93.73,
-    "high": 129.69
+    "mean": 106.87,
+    "low": 93.39,
+    "high": 120.35
    }
   },
   {
    "period": "AM",
    "scale": 1.3,
    "four_lane": {
-    "mean": 527.99,
-    "low": 466.65,
-    "high": 589.34
+    "mean": 524.95,
+    "low": 462.63,
+    "high": 587.28
+   },
+   "spot_widening": {
+    "mean": 482.64,
+    "low": 403.26,
+    "high": 562.02
    },
    "six_lane": {
-    "mean": 158.28,
-    "low": 134.31,
-    "high": 182.26
+    "mean": 157.53,
+    "low": 135.68,
+    "high": 179.38
    }
   },
   {
    "period": "AM",
    "scale": 1.4,
    "four_lane": {
-    "mean": 717.79,
-    "low": 693.95,
-    "high": 741.63
+    "mean": 725.87,
+    "low": 712.9,
+    "high": 738.84
+   },
+   "spot_widening": {
+    "mean": 601.25,
+    "low": 560.76,
+    "high": 641.74
    },
    "six_lane": {
-    "mean": 243.45,
-    "low": 233.83,
-    "high": 253.08
+    "mean": 252.43,
+    "low": 239.43,
+    "high": 265.44
    }
   },
   {
    "period": "AM",
    "scale": 1.5,
    "four_lane": {
-    "mean": 902.31,
-    "low": 853.15,
-    "high": 951.47
+    "mean": 909.88,
+    "low": 863.26,
+    "high": 956.51
+   },
+   "spot_widening": {
+    "mean": 760.61,
+    "low": 691.02,
+    "high": 830.2
    },
    "six_lane": {
-    "mean": 358.49,
-    "low": 340.06,
-    "high": 376.92
+    "mean": 358.04,
+    "low": 345.15,
+    "high": 370.93
    }
   },
   {
    "period": "PM",
    "scale": 0.8,
    "four_lane": {
-    "mean": 59.77,
-    "low": 58.51,
-    "high": 61.03
+    "mean": 59.6,
+    "low": 58.3,
+    "high": 60.9
+   },
+   "spot_widening": {
+    "mean": 60.5,
+    "low": 59.65,
+    "high": 61.36
    },
    "six_lane": {
-    "mean": 56.62,
-    "low": 55.45,
-    "high": 57.78
+    "mean": 56.54,
+    "low": 55.4,
+    "high": 57.69
    }
   },
   {
    "period": "PM",
    "scale": 0.9,
    "four_lane": {
-    "mean": 64.27,
-    "low": 62.21,
-    "high": 66.32
+    "mean": 64.23,
+    "low": 62.16,
+    "high": 66.31
+   },
+   "spot_widening": {
+    "mean": 62.96,
+    "low": 60.87,
+    "high": 65.05
    },
    "six_lane": {
-    "mean": 59.13,
-    "low": 57.53,
-    "high": 60.73
+    "mean": 59.03,
+    "low": 57.25,
+    "high": 60.81
    }
   },
   {
    "period": "PM",
    "scale": 1.0,
    "four_lane": {
-    "mean": 71.05,
-    "low": 67.59,
-    "high": 74.51
+    "mean": 70.91,
+    "low": 67.74,
+    "high": 74.08
+   },
+   "spot_widening": {
+    "mean": 70.14,
+    "low": 66.45,
+    "high": 73.82
    },
    "six_lane": {
-    "mean": 63.43,
-    "low": 61.51,
-    "high": 65.36
+    "mean": 63.24,
+    "low": 60.89,
+    "high": 65.59
    }
   },
   {
    "period": "PM",
    "scale": 1.1,
    "four_lane": {
-    "mean": 93.8,
-    "low": 82.28,
-    "high": 105.33
+    "mean": 90.88,
+    "low": 89.81,
+    "high": 91.95
+   },
+   "spot_widening": {
+    "mean": 89.08,
+    "low": 87.32,
+    "high": 90.83
    },
    "six_lane": {
-    "mean": 69.25,
-    "low": 68.01,
-    "high": 70.49
+    "mean": 69.24,
+    "low": 68.33,
+    "high": 70.15
    }
   },
   {
    "period": "PM",
    "scale": 1.2,
    "four_lane": {
-    "mean": 100.95,
-    "low": 96.21,
-    "high": 105.7
+    "mean": 100.15,
+    "low": 95.53,
+    "high": 104.78
+   },
+   "spot_widening": {
+    "mean": 97.56,
+    "low": 94.43,
+    "high": 100.68
    },
    "six_lane": {
-    "mean": 75.3,
-    "low": 71.57,
-    "high": 79.04
+    "mean": 75.45,
+    "low": 71.58,
+    "high": 79.32
    }
   },
   {
    "period": "PM",
    "scale": 1.3,
    "four_lane": {
-    "mean": 156.55,
-    "low": 125.96,
-    "high": 187.13
+    "mean": 154.89,
+    "low": 127.56,
+    "high": 182.22
+   },
+   "spot_widening": {
+    "mean": 138.38,
+    "low": 115.34,
+    "high": 161.42
    },
    "six_lane": {
-    "mean": 101.58,
-    "low": 94.26,
-    "high": 108.9
+    "mean": 100.96,
+    "low": 93.97,
+    "high": 107.95
    }
   },
   {
    "period": "PM",
    "scale": 1.4,
    "four_lane": {
-    "mean": 178.95,
-    "low": 150.7,
-    "high": 207.19
+    "mean": 182.12,
+    "low": 154.87,
+    "high": 209.38
+   },
+   "spot_widening": {
+    "mean": 149.23,
+    "low": 126.17,
+    "high": 172.29
    },
    "six_lane": {
-    "mean": 113.03,
-    "low": 100.11,
-    "high": 125.94
+    "mean": 117.54,
+    "low": 92.23,
+    "high": 142.86
    }
   },
   {
    "period": "PM",
    "scale": 1.5,
    "four_lane": {
-    "mean": 266.93,
-    "low": 234.85,
-    "high": 299.02
+    "mean": 264.31,
+    "low": 238.95,
+    "high": 289.67
+   },
+   "spot_widening": {
+    "mean": 209.88,
+    "low": 179.49,
+    "high": 240.27
    },
    "six_lane": {
-    "mean": 152.08,
-    "low": 131.75,
-    "high": 172.4
+    "mean": 151.28,
+    "low": 137.4,
+    "high": 165.17
    }
   }
  ],
+ "sensitivity": [
+  {
+   "condition": "2027_no_build",
+   "period": "AM",
+   "variant": "base",
+   "four_lane": 109.6,
+   "spot_widening": 109.0,
+   "six_lane": 71.4
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "AM",
+   "variant": "longer_merge",
+   "four_lane": 107.8,
+   "spot_widening": 106.7,
+   "six_lane": 71.0
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "AM",
+   "variant": "bays_plus_30",
+   "four_lane": 108.0,
+   "spot_widening": 108.2,
+   "six_lane": 70.9
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "AM",
+   "variant": "bays_minus_30",
+   "four_lane": 127.2,
+   "spot_widening": 108.5,
+   "six_lane": 71.8
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "AM",
+   "variant": "slower_discharge",
+   "four_lane": 122.3,
+   "spot_widening": 114.8,
+   "six_lane": 75.5
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "AM",
+   "variant": "faster_discharge",
+   "four_lane": 101.6,
+   "spot_widening": 101.9,
+   "six_lane": 67.6
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "PM",
+   "variant": "base",
+   "four_lane": 70.9,
+   "spot_widening": 70.1,
+   "six_lane": 63.2
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "PM",
+   "variant": "longer_merge",
+   "four_lane": 71.0,
+   "spot_widening": 69.7,
+   "six_lane": 63.4
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "PM",
+   "variant": "bays_plus_30",
+   "four_lane": 70.8,
+   "spot_widening": 69.3,
+   "six_lane": 63.7
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "PM",
+   "variant": "bays_minus_30",
+   "four_lane": 71.8,
+   "spot_widening": 70.6,
+   "six_lane": 63.7
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "PM",
+   "variant": "slower_discharge",
+   "four_lane": 74.4,
+   "spot_widening": 73.2,
+   "six_lane": 65.1
+  },
+  {
+   "condition": "2027_no_build",
+   "period": "PM",
+   "variant": "faster_discharge",
+   "four_lane": 68.0,
+   "spot_widening": 67.2,
+   "six_lane": 62.2
+  },
+  {
+   "condition": "2047_no_build",
+   "period": "AM",
+   "variant": "base",
+   "four_lane": 189.7,
+   "spot_widening": 163.3,
+   "six_lane": 88.6
+  },
+  {
+   "condition": "2047_no_build",
+   "period": "AM",
+   "variant": "longer_merge",
+   "four_lane": 173.1,
+   "spot_widening": 149.4,
+   "six_lane": 88.3
+  },
+  {
+   "condition": "2047_no_build",
+   "period": "AM",
+   "variant": "bays_plus_30",
+   "four_lane": 182.8,
+   "spot_widening": 162.3,
+   "six_lane": 87.9
+  },
+  {
+   "condition": "2047_no_build",
+   "period": "AM",
+   "variant": "bays_minus_30",
+   "four_lane": 254.1,
+   "spot_widening": 173.9,
+   "six_lane": 90.4
+  },
+  {
+   "condition": "2047_no_build",
+   "period": "AM",
+   "variant": "slower_discharge",
+   "four_lane": 234.4,
+   "spot_widening": 196.6,
+   "six_lane": 92.9
+  },
+  {
+   "condition": "2047_no_build",
+   "period": "AM",
+   "variant": "faster_discharge",
+   "four_lane": 155.0,
+   "spot_widening": 142.0,
+   "six_lane": 83.7
+  }
+ ],
+ "progression": {
+  "AM": {
+   "assumed": 0.908,
+   "simulated": 0.559
+  },
+  "PM": {
+   "assumed": 0.894,
+   "simulated": 0.702
+  }
+ },
  "gdot": {
   "signals": [
    {
@@ -2247,7 +2583,7 @@
     "period": "AM",
     "signal": "kimball_bridge",
     "name": "Kimball Bridge Rd",
-    "simulated": 75.3,
+    "simulated": 79.2,
     "gdot": 38.5
    },
    {
@@ -2255,7 +2591,7 @@
     "period": "AM",
     "signal": "north_point",
     "name": "North Point Pkwy",
-    "simulated": 50.3,
+    "simulated": 50.4,
     "gdot": 31.0
    },
    {
@@ -2263,7 +2599,7 @@
     "period": "AM",
     "signal": "park_bridge",
     "name": "Park Bridge / Alexander",
-    "simulated": 22.4,
+    "simulated": 24.4,
     "gdot": 20.9
    },
    {
@@ -2271,7 +2607,7 @@
     "period": "AM",
     "signal": "parkview",
     "name": "Parkview / Southbridge",
-    "simulated": 52.0,
+    "simulated": 52.5,
     "gdot": 9.3
    },
    {
@@ -2279,7 +2615,7 @@
     "period": "AM",
     "signal": "state_bridge",
     "name": "State Bridge Way",
-    "simulated": 42.6,
+    "simulated": 44.3,
     "gdot": 10.8
    },
    {
@@ -2287,7 +2623,7 @@
     "period": "AM",
     "signal": "vista_forest",
     "name": "Vista Forest / Brookside E",
-    "simulated": 10.9,
+    "simulated": 11.0,
     "gdot": 7.7
    },
    {
@@ -2303,7 +2639,7 @@
     "period": "PM",
     "signal": "kimball_bridge",
     "name": "Kimball Bridge Rd",
-    "simulated": 49.2,
+    "simulated": 48.9,
     "gdot": 53.0
    },
    {
@@ -2311,7 +2647,7 @@
     "period": "PM",
     "signal": "north_point",
     "name": "North Point Pkwy",
-    "simulated": 47.0,
+    "simulated": 46.6,
     "gdot": 40.4
    },
    {
@@ -2319,7 +2655,7 @@
     "period": "PM",
     "signal": "park_bridge",
     "name": "Park Bridge / Alexander",
-    "simulated": 30.5,
+    "simulated": 29.0,
     "gdot": 8.7
    },
    {
@@ -2335,7 +2671,7 @@
     "period": "PM",
     "signal": "state_bridge",
     "name": "State Bridge Way",
-    "simulated": 16.4,
+    "simulated": 16.1,
     "gdot": 15.2
    },
    {
@@ -2343,7 +2679,7 @@
     "period": "PM",
     "signal": "vista_forest",
     "name": "Vista Forest / Brookside E",
-    "simulated": 16.5,
+    "simulated": 16.4,
     "gdot": 6.3
    }
   ],
@@ -2355,32 +2691,31 @@
   "vehicles": 147836
  },
  "economics": {
-  "daily_hours_saved": 1326.0,
-  "hourly_saved": [
-   2.2,
-   1.1,
-   0.7,
-   0.8,
-   2.1,
-   6.1,
-   17.3,
-   62.2,
-   76.3,
-   45.3,
-   22.5,
-   30.3,
-   109.6,
-   105.7,
-   144.6,
-   194.9,
-   157.2,
-   126.0,
-   152.7,
-   53.8,
-   6.8,
-   4.0,
-   2.4,
-   1.4
+  "hourly_count": [
+   295.5,
+   143.5,
+   95.5,
+   107.0,
+   288.0,
+   821.0,
+   2346.5,
+   3687.0,
+   3819.0,
+   3528.5,
+   3048.0,
+   3259.5,
+   3451.0,
+   3438.0,
+   3574.0,
+   3852.5,
+   3655.0,
+   3506.0,
+   3626.0,
+   3016.5,
+   2304.5,
+   1731.5,
+   1046.0,
+   592.5
   ],
   "hourly_scale": [
    0.076,
@@ -2408,43 +2743,26 @@
    0.382,
    0.216
   ],
-  "hourly_count": [
-   295.5,
-   143.5,
-   95.5,
-   107.0,
-   288.0,
-   821.0,
-   2346.5,
-   3687.0,
-   3819.0,
-   3528.5,
-   3048.0,
-   3259.5,
-   3451.0,
-   3438.0,
-   3574.0,
-   3852.5,
-   3655.0,
-   3506.0,
-   3626.0,
-   3016.5,
-   2304.5,
-   1731.5,
-   1046.0,
-   592.5
-  ],
   "design_hour_forecast": {
    "AM": 3880.0,
    "PM": 2740.0
   },
   "hours_above_pm_forecast": 8,
   "peak_pm_scale": 1.406,
-  "present_value": 134369929,
-  "low": 111208158,
-  "high": 236177387,
   "project_cost": 29196795,
-  "draws": 2000,
-  "share_above_cost": 1.0
+  "counted": {
+   "daily_hours_saved": 1302,
+   "present_value": 132406896,
+   "low": 109173894,
+   "high": 234556079,
+   "share_above_cost": 1.0
+  },
+  "forecast": {
+   "daily_hours_saved": 363,
+   "present_value": 39584855,
+   "low": 31151416,
+   "high": 79464968,
+   "share_above_cost": 0.976
+  }
  }
 }

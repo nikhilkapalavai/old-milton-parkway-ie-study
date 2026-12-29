@@ -72,3 +72,12 @@ def test_widening_adds_no_through_lane_at_kimball_bridge(signal, expected):
 
     assert lane_counts(signal, "six_lane")["EB"]["through"] == expected
     assert lane_counts(signal, "four_lane")["EB"]["through"] == 2
+
+
+def test_signal_spacing_reproduces_from_the_map_snapshots():
+    import sys
+
+    sys.path.insert(0, str(data.ROOT / "scripts"))
+    import measure_corridor
+
+    assert measure_corridor.spacing(*measure_corridor.load()) == data.link_lengths()

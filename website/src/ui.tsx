@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export type Design = 'four_lane' | 'six_lane';
+export type Design = 'four_lane' | 'spot_widening' | 'six_lane';
 export type Period = 'AM' | 'PM';
-export const DESIGN_LABEL: Record<Design, string> = { four_lane: 'Four lanes', six_lane: 'Six lanes' };
+export const DESIGN_LABEL: Record<Design, string> = {
+  four_lane: 'Four lanes', spot_widening: 'Spot widening', six_lane: 'Six lanes',
+};
 export const PERIOD_LABEL: Record<Period, string> = { AM: 'Morning', PM: 'Afternoon' };
 
 export function useWidth<T extends HTMLElement>() {

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import bench from './data/bench.json';
 import { benchPoint, type BenchPoint, type SignalInput } from './hcm.ts';
-import { Key, PERIODS, Segmented, useWidth, type Design, type Period } from './ui.tsx';
+import { Key, PERIODS, Segmented, useWidth, type Period } from './ui.tsx';
 
 const M = { top: 30, right: 16, bottom: 44, left: 46 };
 const LINES = [['all', 'Everyone'], ['main', 'Old Milton Pkwy'], ['side', 'Cross street']] as const;
@@ -11,7 +11,7 @@ export default function SignalBench() {
   const [box, width] = useWidth<HTMLDivElement>();
   const [id, setId] = useState('north_point');
   const [period, setPeriod] = useState<Period>('AM');
-  const [design, setDesign] = useState<Design>('four_lane');
+  const [design, setDesign] = useState<'four_lane' | 'six_lane'>('four_lane');
   const [cycle, setCycle] = useState(160);
   const [chosen, setChosen] = useState<number | null>(null);
   const signal = bench.signals.find((s) => s.id === id)!;

@@ -9,6 +9,8 @@
   --four: #257de0;
   --six: #f47230;
   --third: #00b894;
+  --main: #6a4ce2;
+  --side: #ee7fac;
   --stopped: #ffb224;
 }
 @media (prefers-color-scheme: dark) {
@@ -23,6 +25,8 @@
     --four: #338ced;
     --six: #e76624;
     --third: #00a888;
+    --main: #9887ef;
+    --side: #e24d8b;
   }
 }
 * { box-sizing: border-box; }
@@ -35,7 +39,7 @@ body {
 }
 main { max-width: 1120px; margin: 0 auto; padding: 0 20px 72px; }
 .prose { max-width: 680px; }
-h1 { margin: 0 0 20px; font-size: clamp(34px, 6vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; max-width: 15ch; }
+h1 { margin: 0 0 20px; font-size: clamp(34px, 6vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; max-width: 20ch; }
 h2 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; font-weight: 750; letter-spacing: -0.01em; text-wrap: balance; max-width: 26ch; }
 p { margin: 0 0 16px; }
 a { color: var(--sign); text-underline-offset: 3px; }
@@ -57,6 +61,7 @@ header { padding-top: clamp(36px, 7vw, 80px); }
 .segmented button[aria-pressed='true'] { background: var(--sign); color: var(--surface); font-weight: 650; }
 .select { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
 .select select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; padding: 7px 10px 5px; min-height: 38px; max-width: 230px; }
+.with-label { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
 .plain { font: inherit; font-size: 15px; color: var(--ink); background: var(--raised); border: 1px solid var(--grid); border-radius: 8px; padding: 7px 14px 5px; min-height: 38px; cursor: pointer; }
 .plain:disabled { color: var(--muted); cursor: default; }
 :is(button, select, input, a, summary, svg):focus-visible { outline: 3px solid var(--four); outline-offset: 2px; }
@@ -66,9 +71,12 @@ header { padding-top: clamp(36px, 7vw, 80px); }
 .key { display: inline-flex; align-items: center; gap: 7px; }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .swatch.line { width: 16px; height: 3px; border-radius: 2px; }
-.swatch.four_lane, .swatch.all { background: var(--four); }
-.swatch.six_lane, .swatch.main { background: var(--six); }
-.swatch.side { background: var(--third); }
+.swatch.four_lane { background: var(--four); }
+.swatch.all { background: var(--ink); }
+.swatch.main { background: var(--main); }
+.swatch.side { background: var(--side); }
+.swatch.six_lane { background: var(--six); }
+.swatch.spot_widening { background: var(--third); }
 .swatch.moving { background: #f4f6f7; border: 1px solid #8d9692; }
 .swatch.stopped { background: var(--stopped); }
 
@@ -92,15 +100,22 @@ svg text { font-family: inherit; }
 .crosshair { stroke: var(--muted); }
 .series { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
 .band { opacity: 0.12; }
-.series.four_lane, .series.all { stroke: var(--four); }
-.series.six_lane, .series.main { stroke: var(--six); }
-.series.side { stroke: var(--third); }
+.series.four_lane { stroke: var(--four); }
+.series.all { stroke: var(--ink); }
+.series.main { stroke: var(--main); }
+.series.side { stroke: var(--side); }
+.series.six_lane { stroke: var(--six); }
+.series.spot_widening { stroke: var(--third); }
 .band.four_lane { fill: var(--four); }
 .band.six_lane { fill: var(--six); }
+.band.spot_widening { fill: var(--third); }
 .dot { stroke: var(--surface); stroke-width: 2; }
-.dot.four_lane, .dot.all { fill: var(--four); }
-.dot.six_lane, .dot.main { fill: var(--six); }
-.dot.side { fill: var(--third); }
+.dot.four_lane { fill: var(--four); }
+.dot.all { fill: var(--ink); }
+.dot.main { fill: var(--main); }
+.dot.side { fill: var(--side); }
+.dot.six_lane { fill: var(--six); }
+.dot.spot_widening { fill: var(--third); }
 .tooltip { position: absolute; pointer-events: none; width: 178px; background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; padding: 10px 12px 7px; font-size: 14.5px; line-height: 1.5; box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); }
 .tooltip > span { color: var(--muted); }
 .tooltip div { display: flex; align-items: center; gap: 7px; }

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { DESIGN_LABEL, Key, PERIODS, Segmented, useWidth, type Design, type Period } from './ui.tsx';
 
 type Meta = { step: number; counts: number[]; lights: string[]; trucks: number[]; signals: { name: string; x: number }[] };
-type Track = Meta & { data: Int16Array; offsets: number[]; slots: number; truckSet: Set<number> };
+type Track = Meta & { data: Int16Array; offsets: number[]; headings: Float32Array; truckSet: Set<number> };
 type Road = { lanes: [number, number][][]; junctions: [number, number][][] };
-const DESIGNS: Design[] = ['four_lane', 'six_lane'];
+type Rival = 'spot_widening' | 'six_lane';
+const RIVALS = [['six_lane', 'Six lanes'], ['spot_widening', 'Spot widening']] as const;
 const WEST = -700;
 const EAST = 3821;
 const BASE = import.meta.env.BASE_URL;
@@ -20,7 +21,24 @@ async function loadTrack(design: Design, period: Period): Promise<Track> {
   for (const c of meta.counts) offsets.push(offsets[offsets.length - 1] + c);
   let slots = 0;
   for (let i = 0; i < data.length; i += 3) slots = Math.max(slots, data[i] + 1);
-  return { ...meta, data, offsets, slots, truckSet: new Set(meta.trucks) };
+  return { ...meta, data, offsets, headings: firstHeadings(data, slots), truckSet: new Set(meta.trucks) };
+}
+
+/** The direction each vehicle first moves in, so cars that start out queued are drawn facing the right way. */
+function firstHeadings(data: Int16Array, slots: number) {
+  const headings = new Float32Array(slots).fill(NaN);
+  const start = new Map<number, [number, number]>();
+  for (let i = 0; i < data.length; i += 3) {
+    const slot = data[i];
+    if (!Number.isNaN(headings[slot])) continue;
+    const from = start.get(slot);
+    if (!from) start.set(slot, [data[i + 1], data[i + 2]]);
+    else if (Math.hypot(data[i + 1] - from[0], data[i + 2] - from[1]) > 4)
+      headings[slot] = Math.atan2(data[i + 2] - from[1], data[i + 1] - from[0]);
+  }
+  for (const [slot, [, y]] of start)
+    if (Number.isNaN(headings[slot])) headings[slot] = Math.abs(y) > 50 ? (y > 0 ? -1 : 1) * (Math.PI / 2) : y > 0 ? Math.PI : 0;
+  return headings;
 }
 
 /** Positions of every vehicle at a fractional frame, with heading and whether it is standing still. */
@@ -40,8 +58,6 @@ function sample(track: Track, time: number, headings: Float32Array) {
     const dy = to === undefined ? 0 : track.data[to + 2] / 2 - y;
     const moved = Math.hypot(dx, dy);
     if (moved > 1) headings[slot] = Math.atan2(dy, dx);
-    else if (Number.isNaN(headings[slot]))
-      headings[slot] = Math.abs(y) > 40 ? (y > 0 ? -Math.PI / 2 : Math.PI / 2) : y > 0 ? Math.PI : 0;
     cars.push({ slot, x: x + dx * mix, y: y + dy * mix, angle: headings[slot], stopped: to !== undefined && moved < 2 });
   }
   return { cars, frame };
@@ -52,11 +68,12 @@ export default function Playback() {
   const [period, setPeriod] = useState<Period>('AM');
   const [focus, setFocus] = useState(0);
   const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [tracks, setTracks] = useState<Record<Design, Track> | null>(null);
+  const [rival, setRival] = useState<Rival>('six_lane');
+  const [tracks, setTracks] = useState<{ designs: Design[]; data: Track[] } | null>(null);
   const [roads, setRoads] = useState<Record<Design, Road> | null>(null);
   const [failed, setFailed] = useState(false);
-  const canvases = useRef<Partial<Record<Design, HTMLCanvasElement | null>>>({});
-  const counters = useRef<Partial<Record<Design, HTMLElement | null>>>({});
+  const canvases = useRef<(HTMLCanvasElement | null)[]>([]);
+  const counters = useRef<(HTMLElement | null)[]>([]);
   const time = useRef(0);
   const center = useRef(0);
 
@@ -65,29 +82,28 @@ export default function Playback() {
   }, []);
   useEffect(() => {
     let current = true;
-    Promise.all(DESIGNS.map((d) => loadTrack(d, period)))
-      .then(([four_lane, six_lane]) => {
+    const designs: Design[] = ['four_lane', rival];
+    Promise.all(designs.map((d) => loadTrack(d, period)))
+      .then((data) => {
         if (!current) return;
         time.current = 0;
-        setTracks({ four_lane, six_lane });
+        setTracks({ designs, data });
       })
       .catch(() => current && setFailed(true));
     return () => { current = false; };
-  }, [period]);
+  }, [period, rival]);
 
   useEffect(() => {
     if (!tracks || !roads || !width) return;
-    const signals = tracks.four_lane.signals;
-    const headings = { four_lane: new Float32Array(tracks.four_lane.slots).fill(NaN),
-                       six_lane: new Float32Array(tracks.six_lane.slots).fill(NaN) };
+    const signals = tracks.data[0].signals;
+    const headings = tracks.data.map((t) => t.headings.slice());
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const view = Math.max(150, Math.min(330, width / 3.1)); // meters shown across the close-up
     const scale = width / view;
     const closeUp = Math.round(Math.min(260, 74 * scale));
     const strip = 40;
     const height = closeUp + strip;
-    for (const d of DESIGNS) {
-      const c = canvases.current[d];
+    for (const c of canvases.current) {
       if (!c) continue;
       c.width = width * ratio; c.height = height * ratio; c.style.height = `${height}px`;
     }
@@ -95,13 +111,13 @@ export default function Playback() {
     let last = performance.now();
     const target = signals[focus].x;
 
-    const draw = (design: Design) => {
-      const canvas = canvases.current[design];
+    const draw = (design: Design, index: number) => {
+      const canvas = canvases.current[index];
       const g = canvas?.getContext('2d');
       if (!g) return;
-      const track = tracks[design];
+      const track = tracks.data[index];
       const road = roads[design];
-      const { cars, frame } = sample(track, time.current, headings[design]);
+      const { cars, frame } = sample(track, time.current, headings[index]);
       const left = center.current - view / 2;
       const px = (x: number) => (x - left) * scale;
       const py = (y: number) => closeUp / 2 - y * scale;
@@ -167,24 +183,24 @@ export default function Playback() {
       }
       g.fillStyle = 'rgba(255,255,255,.55)';
       for (const s of signals) g.fillRect(sx(s.x) - 0.5, closeUp + 3, 1, strip - 6);
-      const counter = counters.current[design];
+      const counter = counters.current[index];
       if (counter) counter.textContent = String(stopped);
     };
 
     const tick = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      const frames = tracks.four_lane.counts.length - 1;
-      if (playing) time.current = (time.current + (dt * 5) / tracks.four_lane.step) % frames;
+      const frames = Math.min(...tracks.data.map((t) => t.counts.length)) - 1;
+      if (playing) time.current = (time.current + (dt * 5) / tracks.data[0].step) % frames;
       center.current += (target - center.current) * Math.min(1, dt * 5);
-      DESIGNS.forEach(draw);
+      tracks.designs.forEach(draw);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [tracks, roads, width, focus, playing]);
 
-  const signals = tracks?.four_lane.signals ?? [];
+  const signals = tracks?.data[0].signals ?? [];
   const jump = (event: React.MouseEvent<HTMLCanvasElement>) => {
     const r = event.currentTarget.getBoundingClientRect();
     const x = WEST + ((event.clientX - r.left) / r.width) * (EAST - WEST);
@@ -195,6 +211,8 @@ export default function Playback() {
     <section className="playback" aria-label="Simulated traffic on both roads">
       <div className="controls">
         <Segmented label="Time of day" value={period} options={PERIODS} onChange={setPeriod} />
+        <span className="with-label"><span>Compare with</span>
+          <Segmented label="Compare four lanes with" value={rival} options={RIVALS} onChange={setRival} /></span>
         <label className="select">
           <span>Signal</span>
           <select value={focus} onChange={(e) => setFocus(Number(e.target.value))}>
@@ -205,10 +223,10 @@ export default function Playback() {
         <span className="keys"><Key kind="moving">Moving</Key><Key kind="stopped">Stopped</Key></span>
       </div>
       <div ref={box}>
-        {DESIGNS.map((d) => (
-          <figure key={d} className="view">
-            <figcaption><b>{DESIGN_LABEL[d]}</b><span><b ref={(el) => { counters.current[d] = el; }}>–</b> vehicles stopped</span></figcaption>
-            <canvas ref={(el) => { canvases.current[d] = el; }} onClick={jump}
+        {(['four_lane', rival] as Design[]).map((d, i) => (
+          <figure key={i} className="view">
+            <figcaption><b>{DESIGN_LABEL[d]}</b><span><b ref={(el) => { counters.current[i] = el; }}>–</b> vehicles stopped</span></figcaption>
+            <canvas ref={(el) => { canvases.current[i] = el; }} onClick={jump}
               aria-label={`${DESIGN_LABEL[d]}: animated vehicles near ${signals[focus]?.name ?? 'the corridor'}`} role="img" />
           </figure>
         ))}
