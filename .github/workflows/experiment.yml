@@ -1,0 +1,88 @@
+# Reruns the full SUMO experiment on free GitHub runners and stores the results as an artifact.
+# Start it from the Actions tab, or push to a branch named experiment/<anything>.
+name: Simulation experiment
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["experiment/**"]
+
+permissions:
+  contents: read
+
+env:
+  SHARDS: 10
+
+jobs:
+  cycles:
+    name: Tune cycle lengths
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
+      - run: pip install -e .[sim]
+      - run: old-milton simulate cycles --out out --shard ${{ matrix.shard }} --shards $SHARDS
+      - uses: actions/upload-artifact@v4
+        with: { name: "cycles-${{ matrix.shard }}", path: out/*.csv }
+
+  evaluate:
+    name: Evaluate
+    needs: cycles
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        stage: [validate, main, sweep]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
+      - run: pip install -e .[sim]
+      - uses: actions/download-artifact@v4
+        with: { pattern: "cycles-*", path: out, merge-multiple: true }
+      - run: old-milton merge cycles --out out
+      - run: old-milton simulate ${{ matrix.stage }} --out out --shard ${{ matrix.shard }} --shards $SHARDS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "${{ matrix.stage }}-${{ matrix.shard }}"
+          path: |
+            out/${{ matrix.stage }}-*.csv
+            out/${{ matrix.stage }}_movements-*.csv
+
+  playback:
+    name: Record trajectories
+    needs: cycles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
+      - run: pip install -e .[sim]
+      - uses: actions/download-artifact@v4
+        with: { pattern: "cycles-*", path: out, merge-multiple: true }
+      - run: old-milton merge cycles --out out
+      - run: |
+          for design in four_lane six_lane; do for period in AM PM; do
+            old-milton playback $design $period --results out --out playback &
+          done; done; wait; ls -la playback
+      - uses: actions/upload-artifact@v4
+        with: { name: playback, path: playback }
+
+  collect:
+    name: Collect results
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true, pattern: "*-[0-9]" }
+      - run: for s in cycles validate main sweep; do old-milton merge $s --out out; done && rm -f out/*-[0-9].csv
+      - uses: actions/upload-artifact@v4
+        with: { name: simulation-results, path: out }
