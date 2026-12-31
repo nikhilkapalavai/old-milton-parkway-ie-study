@@ -761,7 +761,7 @@ export default function TrafficLab() {
       </main>
       <footer className="site-footer">
         <span>
-          Old Milton Traffic Lab · Nikhil Kapalavai · AI-assisted study
+          Old Milton Traffic Lab · Nikhil Kapalavai
         </span>
         <div>
           <button

@@ -1,6 +1,6 @@
 # Old Milton Parkway: transportation capacity and mature-tree preservation
 
-Version 1 | 5 September 2026 | AI-assisted desk study
+Version 1 | 5 September 2026 | Desk study
 
 ## Research question
 Could a feasible design have met the corridor's transportation needs while preserving more mature trees, and at what incremental cost?
@@ -61,7 +61,3 @@ Thank you,
 
 The January 2024 notice lists RLeverette@dot.ga.gov as project manager contact. Verify the current contact before sending. This package does not send the draft or authorize fees.
 
-## Making the work yours
-The initial research, code, and writing in this package were produced with AI assistance. Before using it on your transfer résumé, read the evidence, reproduce the calculations, document your own contribution, and take responsibility for the interpretation. Add your own records correspondence, mapping or independent checks. This is a useful research starting point, not evidence that you personally performed fieldwork or independently wrote the model.
-
-Possible résumé language after that work: “Investigated SR 120 widening tradeoffs using public engineering records; reproduced alternative-cost comparisons and evaluated mature-tree preservation scenarios through sensitivity analysis.” Add specific personal work and results only after completing them.

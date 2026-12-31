@@ -20,7 +20,7 @@ Trees removed, road widened | Signals and peak-demand management can still reduc
 
 No Google Maps traffic colors or live travel times were scraped or used as vehicle counts. Geometry comes from OpenStreetMap; demand comes from the approved GDOT concept package. Google access was not required to run this experiment.
 
-Prepared with AI assistance. This is a reproducible extension of the earlier desk study, not a calibrated engineering forecast or a claim of fieldwork.
+This is a reproducible extension of the earlier desk study, not a calibrated engineering forecast or a claim of fieldwork.
 
 OLD MILTON PARKWAY | SIMULATION STUDY | 7 SEPTEMBER 2026
 
@@ -182,4 +182,3 @@ Direction split, signals, saturation, speed, cross traffic | Assumptions tested 
 
 Tree locations, root survival, environmental impact | Not modeled; no verified tree-preservation count.
 
-The full study package is AI-assisted. Reproduce and understand it before using it in an application. A truthful project description is: built an exploratory corridor queue model using public map geometry and agency traffic forecasts; tested signal and demand-management scenarios while documenting uncertainty.

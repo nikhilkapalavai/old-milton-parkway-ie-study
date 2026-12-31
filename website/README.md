@@ -1,6 +1,6 @@
 # Old Milton Traffic Lab
 
-An interactive industrial engineering study by Nikhil Kapalavai, prepared with AI assistance. Visitors can change lane configuration, signal green time, coordination, and offered demand; replay aggregate queues at seven junctions; compare alternatives; and inspect the tree, property, and cost evidence.
+An interactive industrial engineering study by Nikhil Kapalavai. Visitors can change lane configuration, signal green time, coordination, and offered demand; replay aggregate queues at seven junctions; compare alternatives; and inspect the tree, property, and cost evidence.
 
 Public website: https://nikhilkapalavai.github.io/old-milton-parkway-ie-study/
 

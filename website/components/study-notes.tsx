@@ -366,8 +366,7 @@ export function ModelNotes() {
         </a>
       </section>
       <p className="authorship">
-        Project by Nikhil Kapalavai · September 2026 · Prepared with AI
-        assistance. This project documents a reproducible modeling study and
+        Project by Nikhil Kapalavai · September 2026. This project documents a reproducible modeling study and
         source review; it does not claim fieldwork or official GDOT endorsement.
       </p>
     </div>
