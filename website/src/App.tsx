@@ -131,7 +131,7 @@ export default function App() {
 
       <footer>
         Traffic data from <a href={GDOT}>GDOT project 0017187</a>. Road layout © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
-        This is a student project, not an official engineering study. Prepared with AI assistance.
+        This is a student project, not an official engineering study.
       </footer>
     </main>
   );

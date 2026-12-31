@@ -64,4 +64,4 @@ website/              React and TypeScript site
 
 GDOT approved concept report and 2025 counts for [PI 0017187](https://www.dot.ga.gov/applications/geopi/Pages/Dashboard.aspx?ProjectId=0017187). Road layout © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL. Travel-time values from USDOT's 2026 benefit-cost guidance. Code is under the MIT license.
 
-This is a student project, not an official engineering study. Prepared with AI assistance.
+This is a student project, not an official engineering study.
